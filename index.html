@@ -899,45 +899,40 @@
     g.restore();
   }
 
-  // 얇고 여리여리한 끈 리본 — 두 겹 실 + 작은 매듭
+  // 얇고 여리여리한 끈 리본 — 선으로만 그린 작은 매듭
   function drawBow(g, cx, cy, size, color, light) {
     g.save();
     g.translate(cx, cy);
-    g.rotate(-Math.PI / 5);
+    g.rotate(-Math.PI / 4.5);
     g.lineCap = "round";
-    g.strokeStyle = color;
+    g.lineJoin = "round";
 
-    g.lineWidth = Math.max(2, size * 0.07);
+    g.strokeStyle = color;
+    g.lineWidth = Math.max(1.6, size * 0.055);
     g.beginPath();
     g.moveTo(0, 0);
-    g.quadraticCurveTo(size * 0.3, size * 0.55, size * 0.12, size * 1.05);
+    g.quadraticCurveTo(size * 0.24, size * 0.5, size * 0.06, size * 1.02);
     g.moveTo(0, 0);
-    g.quadraticCurveTo(-size * 0.34, size * 0.5, -size * 0.2, size * 0.98);
+    g.quadraticCurveTo(-size * 0.3, size * 0.46, -size * 0.16, size * 0.94);
     g.stroke();
 
-    g.fillStyle = color;
     g.beginPath();
-    g.moveTo(0, 0);
-    g.bezierCurveTo(-size * 0.55, -size * 0.62, -size * 1.02, size * 0.02, -size * 0.16, size * 0.22);
-    g.closePath();
-    g.fill();
+    g.ellipse(-size * 0.36, -size * 0.1, size * 0.34, size * 0.18, -0.55, 0, Math.PI * 2);
+    g.stroke();
     g.beginPath();
-    g.moveTo(0, 0);
-    g.bezierCurveTo(size * 0.55, -size * 0.62, size * 1.02, size * 0.02, size * 0.16, size * 0.22);
-    g.closePath();
-    g.fill();
-
+    g.ellipse(size * 0.36, -size * 0.1, size * 0.34, size * 0.18, 0.55, 0, Math.PI * 2);
+    g.stroke();
     g.beginPath();
-    g.ellipse(0, 0, size * 0.13, size * 0.16, 0, 0, Math.PI * 2);
-    g.fill();
+    g.ellipse(0, 0, size * 0.1, size * 0.13, 0, 0, Math.PI * 2);
+    g.stroke();
 
     g.strokeStyle = light;
-    g.lineWidth = Math.max(0.8, size * 0.026);
+    g.lineWidth = Math.max(0.7, size * 0.02);
     g.beginPath();
-    g.moveTo(-size * 0.4, -size * 0.22);
-    g.quadraticCurveTo(-size * 0.64, -size * 0.08, -size * 0.48, size * 0.1);
-    g.moveTo(size * 0.4, -size * 0.22);
-    g.quadraticCurveTo(size * 0.64, -size * 0.08, size * 0.48, size * 0.1);
+    g.ellipse(-size * 0.36, -size * 0.15, size * 0.27, size * 0.11, -0.55, 0.5, 2.5);
+    g.stroke();
+    g.beginPath();
+    g.ellipse(size * 0.36, -size * 0.15, size * 0.27, size * 0.11, 0.55, 0.5, 2.5);
     g.stroke();
     g.restore();
   }
@@ -945,61 +940,41 @@
   // 1) 오트밀 리본
   function drawRibbonFrame(g, f) {
     const x = POLA_PAD, y = POLA_PAD, s = POLA_SIDE;
-    const off = 16;
+    const off = 14;
     const rx = x - off, ry = y - off;
-    const color = "rgba(109, 34, 51, 0.9)";
+    const color = "rgba(122, 38, 56, 0.82)";
 
     g.save();
     g.lineCap = "round";
     g.lineJoin = "round";
 
-    const strand = (d, width, alpha, blur) => {
-      g.save();
-      if (blur) {
-        g.shadowColor = "rgba(72, 20, 30, 0.26)";
-        g.shadowBlur = 7;
-        g.shadowOffsetY = 2;
-      }
+    const path = (d) => {
       g.beginPath();
-      g.moveTo(x + s - 6, ry + d);
-      g.lineTo(rx + 54 + d, ry + d);
-      g.quadraticCurveTo(rx + d, ry + d, rx + d, ry + 54 + d);
-      g.lineTo(rx + d, y + s - 6);
-      g.lineWidth = width;
-      g.globalAlpha = alpha;
-      g.strokeStyle = color;
+      g.moveTo(x + s - 4, ry + d);
+      g.lineTo(rx + 52 + d, ry + d);
+      g.quadraticCurveTo(rx + d, ry + d, rx + d, ry + 52 + d);
+      g.lineTo(rx + d, y + s - 4);
       g.stroke();
-
-      // 사진 쪽으로 살짝 감기는 끝단
-      g.beginPath();
-      g.moveTo(x + s - 6, ry + d);
-      g.quadraticCurveTo(x + s + 2, ry + d + 3, x + s + 1, ry + d + 16);
-      g.moveTo(rx + d, y + s - 6);
-      g.quadraticCurveTo(rx + d + 3, y + s + 1, rx + d + 16, y + s + 1);
-      g.stroke();
-      g.restore();
     };
-    strand(0, 4.4, 1, true);
-    strand(10, 1.2, 0.55, false);
 
-    // 실크 광택
-    g.beginPath();
-    g.moveTo(x + s - 6, ry - 1);
-    g.lineTo(rx + 54, ry - 1);
-    g.quadraticCurveTo(rx - 1, ry - 1, rx - 1, ry + 54);
-    g.lineTo(rx - 1, y + s - 6);
+    g.strokeStyle = color;
+    g.lineWidth = 3.2;
+    path(0);
+    g.globalAlpha = 0.4;
     g.lineWidth = 1;
-    g.globalAlpha = 0.3;
-    g.strokeStyle = "rgba(255, 226, 214, 0.9)";
-    g.stroke();
+    path(9);
     g.globalAlpha = 1;
 
-    drawBow(g, rx + 4, ry + 4, 48, color, "rgba(255, 226, 214, 0.32)");
+    g.strokeStyle = "rgba(255, 232, 222, 0.3)";
+    g.lineWidth = 0.9;
+    path(-1.2);
+
+    drawBow(g, rx + 3, ry + 3, 50, color, "rgba(255, 232, 222, 0.42)");
     g.restore();
 
     // 사진 둘레 얇은 버건디 실선
     g.save();
-    g.strokeStyle = "rgba(109, 34, 51, 0.25)";
+    g.strokeStyle = "rgba(109, 34, 51, 0.22)";
     g.lineWidth = 1.2;
     g.strokeRect(x - 2, y - 2, s + 4, s + 4);
     g.restore();
@@ -1007,37 +982,44 @@
 
   // 2) 포레스트 레이스
   function drawLaceFrame(g, f) {
-    const cream = "rgba(238, 229, 210, 0.88)";
-    const creamSoft = "rgba(238, 229, 210, 0.45)";
-    const inset = 30;
-    const x0 = inset, y0 = inset, x1 = POLA_W - inset, y1 = POLA_H - inset;
+    const cream = "rgba(238, 229, 210, 0.85)";
+    const creamSoft = "rgba(238, 229, 210, 0.4)";
+    const x0 = 26, y0 = 26, x1 = POLA_W - 26, y1 = POLA_H - 26;
+    const ly = 42, lx = 42;
 
     g.save();
     g.lineCap = "butt";
     g.strokeStyle = creamSoft;
-    g.lineWidth = 1.2;
+    g.lineWidth = 1.1;
     g.strokeRect(x0, y0, x1 - x0, y1 - y0);
 
     g.strokeStyle = cream;
-    g.lineWidth = 1.6;
-    scallopH(g, x0, x1, y0 + 20, true);
-    scallopH(g, x0, x1, y1 - 20, false);
-    scallopV(g, y0 + 20, y1 - 20, x0 + 20, true);
-    scallopV(g, y0 + 20, y1 - 20, x1 - 20, false);
+    g.lineWidth = 1.4;
+    scallopH(g, x0, x1, ly, true);
+    scallopH(g, x0, x1, y1 - 16, false);
+    scallopV(g, y0, y1, lx, true);
+    scallopV(g, y0, y1, x1 - 16, false);
 
-    g.fillStyle = "rgba(238, 229, 210, 0.45)";
-    for (let x = x0 + 40; x <= x1 - 40; x += 44) {
-      g.beginPath(); g.arc(x, y0 + 10, 1.5, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(x, y1 - 10, 1.5, 0, Math.PI * 2); g.fill();
+    // 스캘럽마다 작은 아일렛 구멍
+    g.fillStyle = "rgba(238, 229, 210, 0.5)";
+    const nH = Math.max(2, Math.round((x1 - x0) / 36));
+    const stepH = (x1 - x0) / nH;
+    for (let i = 0; i < nH; i++) {
+      const cx = x0 + stepH * (i + 0.5);
+      g.beginPath(); g.arc(cx, ly - 10, 1.7, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(cx, y1 - 26, 1.7, 0, Math.PI * 2); g.fill();
     }
-    for (let y = y0 + 40; y <= y1 - 40; y += 44) {
-      g.beginPath(); g.arc(x0 + 10, y, 1.5, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(x1 - 10, y, 1.5, 0, Math.PI * 2); g.fill();
+    const nV = Math.max(2, Math.round((y1 - y0) / 36));
+    const stepV = (y1 - y0) / nV;
+    for (let i = 0; i < nV; i++) {
+      const cy = y0 + stepV * (i + 0.5);
+      g.beginPath(); g.arc(lx - 10, cy, 1.7, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(x1 - 26, cy, 1.7, 0, Math.PI * 2); g.fill();
     }
     g.restore();
 
     g.save();
-    g.strokeStyle = "rgba(238, 229, 210, 0.32)";
+    g.strokeStyle = "rgba(238, 229, 210, 0.3)";
     g.lineWidth = 1.1;
     g.strokeRect(POLA_PAD - 11, POLA_PAD - 11, POLA_SIDE + 22, POLA_SIDE + 22);
     g.restore();
