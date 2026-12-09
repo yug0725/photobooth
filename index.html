@@ -406,7 +406,7 @@
           <label class="field-label" for="polaroidDateInput">날짜</label>
           <input type="date" class="text-input" id="polaroidDateInput">
           <label class="field-label" for="polaroidMemoInput">폴라로이드 하단 메모</label>
-          <input type="text" class="text-input" id="polaroidMemoInput" maxlength="40" value="Tag One Christmas" placeholder="Tag One Christmas">
+          <input type="text" class="text-input" id="polaroidMemoInput" maxlength="40" value="merry christmas" placeholder="merry christmas">
         </div>
 
         <div id="stripTextBlock" hidden>
@@ -478,7 +478,7 @@
     polaroid: store.get("kb_polaroid", "oatmeal"),
     filter: store.get("kb_filter", "snowbloom"),
     caption: store.get("kb_caption", "KWONSEBI · WHITE CHRISTMAS 2026"),
-    polaroidMemo: store.get("kb_pola_memo", "Tag One Christmas"),
+    polaroidMemo: store.get("kb_pola_memo", "merry christmas"),
     polaroidDate: store.get("kb_pola_date", todayISO()),
     photos: [null, null, null, null],
     activeSlot: 0
