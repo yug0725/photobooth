@@ -1046,7 +1046,7 @@
     g.lineJoin = "round";
 
     // 두 꼬리 — 벨벳 끈
-    velvetStroke(function (gg) {
+    velvetStroke(g, function (gg) {
       gg.beginPath();
       gg.moveTo(0, 0);
       gg.bezierCurveTo(-4, size * 0.6, -14, size * 1.2, -10, size * 1.68);
@@ -1056,7 +1056,6 @@
 
     // 고리 두 개 — 매듭에서 바깥으로 넓어지는 벨벳 패널
     const loop = function (gg, sx) {
-      gg.beginPath();
       gg.moveTo(0, 0);
       gg.bezierCurveTo(sx * L * 0.34, -Hh * 0.72, sx * L * 0.82, -Hh * 0.94, sx * L * 0.98, -Hh * 0.22);
       gg.bezierCurveTo(sx * L * 1.02, Hh * 0.22, sx * L * 0.5, Hh * 0.36, 0, 0);
@@ -1073,6 +1072,7 @@
       g.shadowColor = "rgba(88, 18, 31, 0.45)";
       g.shadowBlur = 5;
       g.fillStyle = lg;
+      g.beginPath();
       loop(g, sx);
       g.fill();
       g.restore();
