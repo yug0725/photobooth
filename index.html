@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>❄️ 권세비 화이트 크리스마스 포토부스</title>
-<meta name="description" content="태그원 화이트 크리스마스 4컷 포토부스 — 사진을 넣고 프레임과 필터를 골라 저장하세요.">
+<meta name="description" content="태그원 화이트 크리스마스 포토부스 — 크리스마스 폴라로이드 1컷과 4컷 스트립. 사진을 넣고 프레임과 필터를 골라 저장하세요.">
 <meta name="theme-color" content="#f4f7fb">
-<meta property="og:title" content="White Christmas 4-Cut · 권세비의 컨셉상점">
-<meta property="og:description" content="태그원 화이트 크리스마스 4컷 포토부스">
+<meta property="og:title" content="White Christmas Polaroid · 권세비의 컨셉상점">
+<meta property="og:description" content="태그원 화이트 크리스마스 폴라로이드 포토부스">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@400;500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -119,6 +122,12 @@
       width: auto;
       max-height: 74vh;
     }
+    /* 폴라로이드는 가로가 넓으므로 폭 기준으로 줄인다 */
+    #previewCanvas.pola-mode {
+      width: 100%;
+      max-width: 340px;
+      max-height: none;
+    }
   }
 
   .panel {
@@ -155,6 +164,15 @@
     gap: 8px;
     width: 100%;
     max-width: 360px;
+  }
+  .slot-strip.single {
+    grid-template-columns: 1fr;
+    max-width: 200px;
+  }
+  .slot-strip.single .slot-btn {
+    aspect-ratio: 1;
+    border-style: solid;
+    border-color: var(--line);
   }
   .slot-btn {
     aspect-ratio: 1;
@@ -232,6 +250,19 @@
     padding: 10px 12px;
     font-size: 14px;
     font-family: inherit;
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 10px 0 6px;
+  }
+  .field-label:first-of-type { margin-top: 0; }
+  input[type="date"].text-input {
+    min-height: 42px;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   .btn-row {
@@ -313,6 +344,7 @@
     opacity: 0.85;
   }
   input[type="file"] { display: none; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -321,8 +353,8 @@
   <div class="wrap">
     <header>
       <div class="brand-kicker">Kwonsebi Concept Store</div>
-      <h1>White Christmas 4-Cut</h1>
-      <p class="sub">패키지 QR로 여는 화이트 크리스마스 4컷 포토부스</p>
+      <h1>White Christmas</h1>
+      <p class="sub">패키지 QR로 여는 화이트 크리스마스 포토부스</p>
     </header>
 
     <div class="layout">
@@ -337,21 +369,28 @@
         <div class="section-title">1. 사진 넣기 (카메라 촬영 / 앨범)</div>
         <div class="btn-row" style="margin-top:0">
           <button type="button" class="btn btn-secondary" id="cameraBtn">📸 카메라로 찍기</button>
-          <button type="button" class="btn btn-secondary" id="multiPickBtn">🖼️ 앨범에서 4장</button>
-          <button type="button" class="btn btn-secondary btn-span" id="sampleBtn">✨ 예시 컷 채우기</button>
+          <button type="button" class="btn btn-secondary" id="multiPickBtn">🖼️ 앨범에서 1장</button>
+          <button type="button" class="btn btn-secondary btn-span" id="sampleBtn">✨ 예시 사진 채우기</button>
         </div>
 
-        <div class="section-title">2. 프레임 디자인</div>
-        <div class="pill-row" id="themePills">
+        <div class="section-title">2. 레이아웃</div>
+        <div class="pill-row" id="layoutPills">
+          <button type="button" class="pill active" data-layout="polaroid">🖼️ 폴라로이드 1컷</button>
+          <button type="button" class="pill" data-layout="strip">세로 1×4 스트립</button>
+          <button type="button" class="pill" data-layout="grid">2×2 포토카드</button>
+        </div>
+
+        <div class="section-title">3. 프레임 디자인</div>
+        <div class="pill-row" id="polaroidPills">
+          <button type="button" class="pill active" data-pola="oatmeal">🤍 오트밀 리본</button>
+          <button type="button" class="pill" data-pola="forest">🌿 포레스트 레이스</button>
+          <button type="button" class="pill" data-pola="burgundy">🍒 버건디 홀리</button>
+          <button type="button" class="pill" data-pola="white">❄️ 화이트 스노우</button>
+        </div>
+        <div class="pill-row" id="themePills" hidden>
           <button type="button" class="pill active" data-theme="snow">☁️ 앙고라 스노우 퍼</button>
           <button type="button" class="pill" data-theme="ribbon">🎅 산타 화이트 퍼</button>
           <button type="button" class="pill" data-theme="champagne">🧶 크림 퍼 & 실버</button>
-        </div>
-
-        <div class="section-title">3. 레이아웃</div>
-        <div class="pill-row" id="layoutPills">
-          <button type="button" class="pill active" data-layout="strip">세로 1×4 스트립</button>
-          <button type="button" class="pill" data-layout="grid">2×2 포토카드</button>
         </div>
 
         <div class="section-title">4. 화이트 크리스마스 필터</div>
@@ -362,17 +401,27 @@
           <button type="button" class="pill" data-filter="none">원본</button>
         </div>
 
-        <div class="section-title">5. 하단 레터링</div>
-        <input type="text" class="text-input" id="captionInput" maxlength="40" value="KWONSEBI · WHITE CHRISTMAS 2026">
+        <div id="polaroidTextBlock">
+          <div class="section-title">5. 날짜 &amp; 한 줄 메모</div>
+          <label class="field-label" for="polaroidDateInput">날짜</label>
+          <input type="date" class="text-input" id="polaroidDateInput">
+          <label class="field-label" for="polaroidMemoInput">폴라로이드 하단 메모</label>
+          <input type="text" class="text-input" id="polaroidMemoInput" maxlength="40" value="Tag One Christmas" placeholder="Tag One Christmas">
+        </div>
+
+        <div id="stripTextBlock" hidden>
+          <div class="section-title">5. 하단 레터링</div>
+          <input type="text" class="text-input" id="captionInput" maxlength="40" value="KWONSEBI · WHITE CHRISTMAS 2026">
+        </div>
 
         <div class="btn-row">
           <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
-          <button type="button" class="btn btn-primary" id="downloadBtn">💾 4컷 저장하기</button>
+          <button type="button" class="btn btn-primary" id="downloadBtn">💾 폴라로이드 저장하기</button>
         </div>
         <button type="button" class="open-link" id="openBtn">이미지 새 창에서 열기 · 길게 눌러 저장</button>
 
-        <p class="hint">
-          • 위 4개 썸네일 칸을 누르면 한 컷씩 따로 찍거나 바꿀 수 있어요.<br>
+        <p class="hint" id="hintText">
+          • 폴라로이드는 사진 1장이면 완성돼요. 프레임 4종 중 하나를 골라 보세요.<br>
           • 아이폰에서 저장을 누르면 공유 창이 열려요. ‘이미지 저장’을 고르면 사진 앱에 들어가요.<br>
           • 사진은 서버로 보내지 않고 이 기기 안에서만 합성돼요.
         </p>
@@ -417,15 +466,30 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
+  function todayISO() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
   const state = {
     theme: store.get("kb_theme", "snow"),
-    layout: store.get("kb_layout", "strip"),
+    layout: store.get("kb_layout_v2", "polaroid"),
+    polaroid: store.get("kb_polaroid", "oatmeal"),
     filter: store.get("kb_filter", "snowbloom"),
     caption: store.get("kb_caption", "KWONSEBI · WHITE CHRISTMAS 2026"),
+    polaroidMemo: store.get("kb_pola_memo", "Tag One Christmas"),
+    polaroidDate: store.get("kb_pola_date", todayISO()),
     photos: [null, null, null, null],
     activeSlot: 0
   };
   captionInput.value = state.caption;
+
+  const polaroidDateInput = document.getElementById("polaroidDateInput");
+  const polaroidMemoInput = document.getElementById("polaroidMemoInput");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(state.polaroidDate || "")) state.polaroidDate = todayISO();
+  polaroidDateInput.value = state.polaroidDate;
+  polaroidMemoInput.value = state.polaroidMemo;
 
   const THEMES = {
     snow: {
@@ -468,13 +532,35 @@
 
   function syncPills() {
     document.querySelectorAll("#themePills .pill").forEach(b => b.classList.toggle("active", b.dataset.theme === state.theme));
+    document.querySelectorAll("#polaroidPills .pill").forEach(b => b.classList.toggle("active", b.dataset.pola === state.polaroid));
     document.querySelectorAll("#layoutPills .pill").forEach(b => b.classList.toggle("active", b.dataset.layout === state.layout));
     document.querySelectorAll("#filterPills .pill").forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
   }
 
+  // 레이아웃에 따라 바뀌는 화면 요소들
+  function applyLayoutUI() {
+    const isPola = state.layout === "polaroid";
+    document.getElementById("polaroidPills").hidden = !isPola;
+    document.getElementById("themePills").hidden = isPola;
+    document.getElementById("polaroidTextBlock").hidden = !isPola;
+    document.getElementById("stripTextBlock").hidden = isPola;
+    document.getElementById("multiPickBtn").textContent = isPola ? "🖼️ 앨범에서 1장" : "🖼️ 앨범에서 4장";
+    document.getElementById("sampleBtn").textContent = isPola ? "✨ 예시 사진 채우기" : "✨ 예시 컷 채우기";
+    document.getElementById("downloadBtn").textContent = isPola ? "💾 폴라로이드 저장하기" : "💾 4컷 저장하기";
+    canvas.classList.toggle("pola-mode", isPola);
+    document.getElementById("hintText").innerHTML = isPola
+      ? "• 폴라로이드는 사진 1장이면 완성돼요. 프레임 4종 중 하나를 골라 보세요.<br>• 아이폰에서 저장을 누르면 공유 창이 열려요. ‘이미지 저장’을 고르면 사진 앱에 들어가요.<br>• 사진은 서버로 보내지 않고 이 기기 안에서만 합성돼요."
+      : "• 위 4개 썸네일 칸을 누르면 한 컷씩 따로 찍거나 바꿀 수 있어요.<br>• 아이폰에서 저장을 누르면 공유 창이 열려요. ‘이미지 저장’을 고르면 사진 앱에 들어가요.<br>• 사진은 서버로 보내지 않고 이 기기 안에서만 합성돼요.";
+    renderSlots();
+    renderCanvas();
+  }
+
   function renderSlots() {
     slotStrip.innerHTML = "";
-    for (let i = 0; i < 4; i++) {
+    const single = state.layout === "polaroid";
+    const count = single ? 1 : 4;
+    slotStrip.classList.toggle("single", single);
+    for (let i = 0; i < count; i++) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "slot-btn";
@@ -484,8 +570,10 @@
         btn.appendChild(img);
         const badge = document.createElement("span");
         badge.className = "badge";
-        badge.textContent = "#" + (i + 1);
+        badge.textContent = single ? "1컷" : "#" + (i + 1);
         btn.appendChild(badge);
+      } else if (single) {
+        btn.innerHTML = `<span>🖼️</span><span>사진 1장</span>`;
       } else {
         btn.innerHTML = `<span>❄</span><span>${i + 1}컷</span>`;
       }
@@ -649,7 +737,689 @@
     ctx.restore();
   }
 
+  /* ================= 크리스마스 폴라로이드 1컷 ================= */
+  const POLA_W = 1080;
+  const POLA_H = 1320;
+  const POLA_PAD = 64;
+  const POLA_SIDE = POLA_W - POLA_PAD * 2;   // 952
+  const POLA_BAND = POLA_PAD + POLA_SIDE;   // 1016 — 사진 아래 넓은 여백 시작
+
+  const POLA_FRAMES = {
+    oatmeal: {
+      label: "오트밀 리본",
+      paperTop: "#F7F0E3", paperBot: "#EADDC6",
+      ink: "#493827", sub: "#8A7457",
+      accent: "#6D2233", accentSoft: "rgba(109,34,51,0.34)",
+      fiber: "rgba(142,120,88,0.10)",
+      grain: "rgba(112,90,60,0.05)",
+      vignette: "rgba(122,98,66,0.11)",
+      photoBase: "#F1E8D7",
+      seed: 11
+    },
+    forest: {
+      label: "포레스트 레이스",
+      paperTop: "#233A2F", paperBot: "#14231A",
+      ink: "#F3EBD8", sub: "#B7C4AE",
+      accent: "#EDE4CE", accentSoft: "rgba(237,228,206,0.42)",
+      fiber: "rgba(240,235,220,0.05)",
+      grain: "rgba(255,255,255,0.03)",
+      vignette: "rgba(0,0,0,0.34)",
+      photoBase: "#1A2C22",
+      seed: 23
+    },
+    burgundy: {
+      label: "버건디 홀리",
+      paperTop: "#4B1F27", paperBot: "#33121A",
+      ink: "#F6EADC", sub: "#CBAAA2",
+      accent: "#E4C9A8", accentSoft: "rgba(228,201,168,0.38)",
+      fiber: "rgba(255,240,230,0.04)",
+      grain: "rgba(255,255,255,0.028)",
+      vignette: "rgba(0,0,0,0.36)",
+      photoBase: "#3A1620",
+      seed: 37
+    },
+    white: {
+      label: "화이트 스노우",
+      paperTop: "#FDFEFF", paperBot: "#E7EDF5",
+      ink: "#2A3341", sub: "#78879A",
+      accent: "#AFC0D2", accentSoft: "rgba(175,192,210,0.45)",
+      fiber: "rgba(140,160,185,0.08)",
+      grain: "rgba(92,112,142,0.045)",
+      vignette: "rgba(120,140,165,0.10)",
+      photoBase: "#EEF2F8",
+      seed: 53
+    }
+  };
+
+  function rng(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  // 인쇄 종이 느낌: 은은한 그라데이션 + 미세 그레인 + 섬유 결 + 비네팅
+  function drawPaper(g, f) {
+    const grad = g.createLinearGradient(POLA_W * 0.12, 0, POLA_W * 0.88, POLA_H);
+    grad.addColorStop(0, f.paperTop);
+    grad.addColorStop(1, f.paperBot);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, POLA_W, POLA_H);
+
+    const rand = rng(f.seed);
+
+    g.save();
+    for (let i = 0; i < 3200; i++) {
+      const x = rand() * POLA_W;
+      const y = rand() * POLA_H;
+      const a = 0.022 + rand() * 0.05;
+      g.fillStyle = rand() > 0.42
+        ? "rgba(255,255,255," + (a * 0.8).toFixed(3) + ")"
+        : f.grain;
+      g.fillRect(x, y, 1 + rand() * 1.6, 1 + rand() * 1.6);
+    }
+    g.restore();
+
+    g.save();
+    g.strokeStyle = f.fiber;
+    g.lineWidth = 1;
+    for (let i = 0; i < 64; i++) {
+      const x = rand() * POLA_W;
+      const y = rand() * POLA_H;
+      const len = 24 + rand() * 78;
+      const ang = (rand() - 0.5) * 0.55;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.quadraticCurveTo(
+        x + Math.cos(ang) * len * 0.5, y + Math.sin(ang) * len * 0.5 + 1.5,
+        x + Math.cos(ang) * len, y + Math.sin(ang) * len
+      );
+      g.stroke();
+    }
+    g.restore();
+
+    const vg = g.createRadialGradient(POLA_W * 0.4, POLA_H * 0.32, POLA_W * 0.15, POLA_W * 0.5, POLA_H * 0.52, POLA_W * 0.85);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, f.vignette);
+    g.fillStyle = vg;
+    g.fillRect(0, 0, POLA_W, POLA_H);
+
+    g.strokeStyle = "rgba(0,0,0,0.10)";
+    g.lineWidth = 2;
+    g.strokeRect(1, 1, POLA_W - 2, POLA_H - 2);
+  }
+
+  function scallopH(g, xa, xb, y, up) {
+    const span = xb - xa;
+    const n = Math.max(2, Math.round(span / 30));
+    const step = span / n;
+    for (let i = 0; i < n; i++) {
+      g.beginPath();
+      g.arc(xa + step * (i + 0.5), y, step / 2 - 0.6, up ? Math.PI : 0, up ? Math.PI * 2 : Math.PI, false);
+      g.stroke();
+    }
+  }
+
+  function scallopV(g, ya, yb, x, left) {
+    const span = yb - ya;
+    const n = Math.max(2, Math.round(span / 30));
+    const step = span / n;
+    for (let i = 0; i < n; i++) {
+      g.beginPath();
+      if (left) g.arc(x, ya + step * (i + 0.5), step / 2 - 0.6, Math.PI / 2, Math.PI * 1.5, false);
+      else g.arc(x, ya + step * (i + 0.5), step / 2 - 0.6, Math.PI * 1.5, Math.PI * 2.5, false);
+      g.stroke();
+    }
+  }
+
+  function drawSnowflake(g, cx, cy, r, color, lw) {
+    g.save();
+    g.translate(cx, cy);
+    g.strokeStyle = color;
+    g.lineWidth = lw;
+    g.lineCap = "round";
+    for (let i = 0; i < 6; i++) {
+      g.rotate(Math.PI / 3);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(0, -r);
+      g.moveTo(0, -r * 0.6);
+      g.lineTo(-r * 0.22, -r * 0.79);
+      g.moveTo(0, -r * 0.6);
+      g.lineTo(r * 0.22, -r * 0.79);
+      if (r > 16) {
+        g.moveTo(0, -r * 0.34);
+        g.lineTo(-r * 0.15, -r * 0.48);
+        g.moveTo(0, -r * 0.34);
+        g.lineTo(r * 0.15, -r * 0.48);
+      }
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  // 얇고 여리여리한 끈 리본 — 두 겹 실 + 작은 매듭
+  function drawBow(g, cx, cy, size, color, light) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(-Math.PI / 5);
+    g.lineCap = "round";
+    g.strokeStyle = color;
+
+    g.lineWidth = Math.max(2, size * 0.07);
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.quadraticCurveTo(size * 0.3, size * 0.55, size * 0.12, size * 1.05);
+    g.moveTo(0, 0);
+    g.quadraticCurveTo(-size * 0.34, size * 0.5, -size * 0.2, size * 0.98);
+    g.stroke();
+
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.bezierCurveTo(-size * 0.55, -size * 0.62, -size * 1.02, size * 0.02, -size * 0.16, size * 0.22);
+    g.closePath();
+    g.fill();
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.bezierCurveTo(size * 0.55, -size * 0.62, size * 1.02, size * 0.02, size * 0.16, size * 0.22);
+    g.closePath();
+    g.fill();
+
+    g.beginPath();
+    g.ellipse(0, 0, size * 0.13, size * 0.16, 0, 0, Math.PI * 2);
+    g.fill();
+
+    g.strokeStyle = light;
+    g.lineWidth = Math.max(0.8, size * 0.026);
+    g.beginPath();
+    g.moveTo(-size * 0.4, -size * 0.22);
+    g.quadraticCurveTo(-size * 0.64, -size * 0.08, -size * 0.48, size * 0.1);
+    g.moveTo(size * 0.4, -size * 0.22);
+    g.quadraticCurveTo(size * 0.64, -size * 0.08, size * 0.48, size * 0.1);
+    g.stroke();
+    g.restore();
+  }
+
+  // 1) 오트밀 리본
+  function drawRibbonFrame(g, f) {
+    const x = POLA_PAD, y = POLA_PAD, s = POLA_SIDE;
+    const off = 16;
+    const rx = x - off, ry = y - off;
+    const color = "rgba(109, 34, 51, 0.9)";
+
+    g.save();
+    g.lineCap = "round";
+    g.lineJoin = "round";
+
+    const strand = (d, width, alpha, blur) => {
+      g.save();
+      if (blur) {
+        g.shadowColor = "rgba(72, 20, 30, 0.26)";
+        g.shadowBlur = 7;
+        g.shadowOffsetY = 2;
+      }
+      g.beginPath();
+      g.moveTo(x + s + 4, ry + d);
+      g.lineTo(rx + 54 + d, ry + d);
+      g.quadraticCurveTo(rx + d, ry + d, rx + d, ry + 54 + d);
+      g.lineTo(rx + d, y + s + 4);
+      g.lineWidth = width;
+      g.globalAlpha = alpha;
+      g.strokeStyle = color;
+      g.stroke();
+      g.restore();
+    };
+    strand(0, 4.4, 1, true);
+    strand(10, 1.2, 0.55, false);
+
+    // 실크 광택
+    g.beginPath();
+    g.moveTo(x + s + 4, ry - 1);
+    g.lineTo(rx + 54, ry - 1);
+    g.quadraticCurveTo(rx - 1, ry - 1, rx - 1, ry + 54);
+    g.lineTo(rx - 1, y + s + 4);
+    g.lineWidth = 1;
+    g.globalAlpha = 0.3;
+    g.strokeStyle = "rgba(255, 226, 214, 0.9)";
+    g.stroke();
+    g.globalAlpha = 1;
+
+    drawBow(g, rx + 2, ry + 2, 40, color, "rgba(255, 226, 214, 0.32)");
+    g.restore();
+
+    // 사진 둘레 얇은 버건디 실선
+    g.save();
+    g.strokeStyle = "rgba(109, 34, 51, 0.25)";
+    g.lineWidth = 1.2;
+    g.strokeRect(x - 2, y - 2, s + 4, s + 4);
+    g.restore();
+  }
+
+  // 2) 포레스트 레이스
+  function drawLaceFrame(g, f) {
+    const cream = "rgba(238, 229, 210, 0.88)";
+    const creamSoft = "rgba(238, 229, 210, 0.45)";
+    const inset = 30;
+    const x0 = inset, y0 = inset, x1 = POLA_W - inset, y1 = POLA_H - inset;
+
+    g.save();
+    g.lineCap = "butt";
+    g.strokeStyle = creamSoft;
+    g.lineWidth = 1.2;
+    g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+
+    g.strokeStyle = cream;
+    g.lineWidth = 1.7;
+    scallopH(g, x0, x1, y0 + 19, true);
+    scallopH(g, x0, x1, y1 - 19, false);
+    scallopV(g, y0 + 19, y1 - 19, x0 + 19, true);
+    scallopV(g, y0 + 19, y1 - 19, x1 - 19, false);
+
+    g.strokeStyle = creamSoft;
+    g.lineWidth = 1;
+    g.strokeRect(x0 + 32, y0 + 32, (x1 - x0) - 64, (y1 - y0) - 64);
+
+    g.fillStyle = "rgba(238, 229, 210, 0.5)";
+    for (let x = x0 + 34; x <= x1 - 34; x += 29) {
+      g.beginPath(); g.arc(x, y0 + 9, 1.6, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(x, y1 - 9, 1.6, 0, Math.PI * 2); g.fill();
+    }
+    for (let y = y0 + 34; y <= y1 - 34; y += 29) {
+      g.beginPath(); g.arc(x0 + 9, y, 1.6, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(x1 - 9, y, 1.6, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+
+    g.save();
+    g.strokeStyle = "rgba(238, 229, 210, 0.32)";
+    g.lineWidth = 1.1;
+    g.strokeRect(POLA_PAD - 11, POLA_PAD - 11, POLA_SIDE + 22, POLA_SIDE + 22);
+    g.restore();
+  }
+
+  // 3) 버건디 홀리 — 선으로만 그린 미니멀 홀리
+  function drawHolly(g, cx, cy, s, color) {
+    g.save();
+    g.translate(cx, cy);
+    g.strokeStyle = color;
+    g.fillStyle = color;
+    g.lineWidth = 1.5;
+    g.lineCap = "round";
+
+    const leaf = (ang, len) => {
+      g.save();
+      g.rotate(ang);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.quadraticCurveTo(len * 0.42, -len * 0.32, len, 0);
+      g.quadraticCurveTo(len * 0.42, len * 0.32, 0, 0);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(len * 0.1, 0);
+      g.lineTo(len * 0.86, 0);
+      g.stroke();
+      g.restore();
+    };
+    leaf(-0.5, s);
+    leaf(0.52, s * 0.9);
+
+    g.beginPath(); g.arc(s * 0.12, s * 0.34, s * 0.088, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(s * 0.38, s * 0.28, s * 0.078, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(s * 0.26, s * 0.5, s * 0.074, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  function drawHollyFrame(g, f) {
+    g.save();
+    g.setLineDash([13, 10]);
+    g.lineWidth = 1.9;
+    g.lineCap = "round";
+    g.strokeStyle = "rgba(240, 226, 205, 0.42)";
+    g.strokeRect(34, 34, POLA_W - 68, POLA_H - 68);
+    g.setLineDash([]);
+    g.restore();
+
+    const flakes = [
+      [POLA_W - 96, 34, 15, 0.4],
+      [POLA_W / 2 - 210, 32, 10, 0.26],
+      [104, POLA_H - 100, 15, 0.28],
+      [POLA_W - 110, POLA_H - 94, 12, 0.24]
+    ];
+    flakes.forEach(function (fp) {
+      g.save();
+      g.globalAlpha = fp[3];
+      drawSnowflake(g, fp[0], fp[1], fp[2], "#F2E3D2", 1.1);
+      g.restore();
+    });
+
+    g.save();
+    g.globalAlpha = 0.72;
+    drawHolly(g, POLA_W / 2 + 232, 1078, 34, "rgba(240, 226, 205, 0.9)");
+    g.restore();
+
+    g.save();
+    g.strokeStyle = "rgba(240, 226, 205, 0.2)";
+    g.lineWidth = 1.1;
+    g.strokeRect(POLA_PAD - 11, POLA_PAD - 11, POLA_SIDE + 22, POLA_SIDE + 22);
+    g.restore();
+  }
+
+  // 4) 화이트 스노우
+  function drawSnowFrame(g, f) {
+    const silver = g.createLinearGradient(0, 0, POLA_W, POLA_H);
+    silver.addColorStop(0, "#C3D1E0");
+    silver.addColorStop(0.42, "#F3F7FB");
+    silver.addColorStop(0.72, "#B8C8DA");
+    silver.addColorStop(1, "#D8E2EC");
+
+    g.save();
+    g.strokeStyle = silver;
+    g.lineWidth = 1.7;
+    g.strokeRect(28, 28, POLA_W - 56, POLA_H - 56);
+    g.globalAlpha = 0.6;
+    g.lineWidth = 1;
+    g.strokeRect(41, 41, POLA_W - 82, POLA_H - 82);
+    g.restore();
+
+    g.save();
+    g.strokeStyle = "rgba(174, 192, 212, 0.46)";
+    g.lineWidth = 1.1;
+    g.strokeRect(POLA_PAD - 11, POLA_PAD - 11, POLA_SIDE + 22, POLA_SIDE + 22);
+    g.restore();
+
+    const flakes = [
+      [POLA_W - 98, 34, 16, 0.42],
+      [POLA_W / 2 - 150, 30, 10, 0.28],
+      [104, POLA_H - 100, 15, 0.26],
+      [POLA_W - 112, POLA_H - 92, 12, 0.24],
+      [POLA_W / 2 + 318, 1200, 9, 0.2]
+    ];
+    flakes.forEach(function (fp) {
+      g.save();
+      g.globalAlpha = fp[3];
+      drawSnowflake(g, fp[0], fp[1], fp[2], "#98AEC4", 1.05);
+      g.restore();
+    });
+  }
+
+  function drawBandOrnament(g, f) {
+    const cy = 1194;
+    const cx = POLA_W / 2;
+    g.save();
+    g.strokeStyle = f.accentSoft;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(cx - 36, cy);
+    g.lineTo(cx - 11, cy);
+    g.moveTo(cx + 11, cy);
+    g.lineTo(cx + 36, cy);
+    g.stroke();
+    g.fillStyle = f.accentSoft;
+    g.beginPath();
+    g.moveTo(cx, cy - 4);
+    g.lineTo(cx + 4, cy);
+    g.lineTo(cx, cy + 4);
+    g.lineTo(cx - 4, cy);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+
+  // 종이 판(배경·테두리·장식)은 프레임이 바뀔 때만 한 번 그려 캐시
+  const polaroidPlate = { key: "", canvas: null };
+
+  function buildPolaroidPlate(key) {
+    const f = POLA_FRAMES[key];
+    const plate = document.createElement("canvas");
+    plate.width = POLA_W;
+    plate.height = POLA_H;
+    const g = plate.getContext("2d");
+    drawPaper(g, f);
+    g.fillStyle = f.photoBase;
+    g.fillRect(POLA_PAD, POLA_PAD, POLA_SIDE, POLA_SIDE);
+    if (key === "oatmeal") drawRibbonFrame(g, f);
+    else if (key === "forest") drawLaceFrame(g, f);
+    else if (key === "burgundy") drawHollyFrame(g, f);
+    else drawSnowFrame(g, f);
+    drawBandOrnament(g, f);
+    return plate;
+  }
+
+  function drawPhotoInset(g, x, y, w, h) {
+    g.save();
+    g.beginPath();
+    g.rect(x, y, w, h);
+    g.clip();
+    let sg = g.createLinearGradient(0, y, 0, y + 34);
+    sg.addColorStop(0, "rgba(0,0,0,0.16)");
+    sg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = sg;
+    g.fillRect(x, y, w, 34);
+    sg = g.createLinearGradient(x, 0, x + 24, 0);
+    sg.addColorStop(0, "rgba(0,0,0,0.12)");
+    sg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = sg;
+    g.fillRect(x, y, 24, h);
+    g.restore();
+
+    g.save();
+    g.strokeStyle = "rgba(0,0,0,0.16)";
+    g.lineWidth = 1.3;
+    g.strokeRect(x + 0.6, y + 0.6, w - 1.2, h - 1.2);
+    g.restore();
+  }
+
+  function drawPolaroidPlaceholder(g, x, y, s, f) {
+    g.save();
+    g.fillStyle = f.photoBase;
+    g.fillRect(x, y, s, s);
+
+    const light = g.createLinearGradient(x, y, x + s * 0.9, y + s);
+    light.addColorStop(0, "rgba(255,255,255,0.10)");
+    light.addColorStop(0.5, "rgba(255,255,255,0.02)");
+    light.addColorStop(1, "rgba(0,0,0,0.05)");
+    g.fillStyle = light;
+    g.fillRect(x, y, s, s);
+
+    g.setLineDash([9, 9]);
+    g.lineWidth = 1.4;
+    g.strokeStyle = f.accentSoft;
+    g.strokeRect(x + 22, y + 22, s - 44, s - 44);
+    g.setLineDash([]);
+
+    g.textAlign = "center";
+    g.globalAlpha = 0.55;
+    drawSnowflake(g, x + s / 2, y + s / 2 - 26, 30, f.sub, 1.4);
+    g.globalAlpha = 0.9;
+    g.fillStyle = f.sub;
+    g.font = "500 26px 'Pretendard', -apple-system, sans-serif";
+    g.fillText("사진 1장을 넣으면 바로 완성돼요", x + s / 2, y + s / 2 + 52);
+    g.restore();
+  }
+
+  function polaroidDateText() {
+    const v = state.polaroidDate;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+    if (!m) return v || todayISO();
+    return m[1] + ". " + m[2] + ". " + m[3];
+  }
+
+  function drawTracked(g, text, cx, y, spacing, color) {
+    g.save();
+    g.font = "400 29px 'Cormorant Garamond', 'Hahmlet', Georgia, serif";
+    g.textAlign = "left";
+    g.fillStyle = color;
+    const chars = Array.from(text);
+    let total = 0;
+    chars.forEach(function (ch) { total += g.measureText(ch).width + spacing; });
+    total -= spacing;
+    let x = cx - total / 2;
+    chars.forEach(function (ch) {
+      g.fillText(ch, x, y);
+      x += g.measureText(ch).width + spacing;
+    });
+    g.restore();
+  }
+
+  function renderPolaroid() {
+    const key = POLA_FRAMES[state.polaroid] ? state.polaroid : "oatmeal";
+    if (polaroidPlate.key !== key) {
+      polaroidPlate.canvas = buildPolaroidPlate(key);
+      polaroidPlate.key = key;
+    }
+    canvas.width = POLA_W;
+    canvas.height = POLA_H;
+    ctx.clearRect(0, 0, POLA_W, POLA_H);
+    ctx.drawImage(polaroidPlate.canvas, 0, 0);
+
+    const f = POLA_FRAMES[key];
+    const x = POLA_PAD, y = POLA_PAD, s = POLA_SIDE;
+
+    if (state.photos[0]) {
+      drawCoverImage(state.photos[0], x, y, s, s);
+      drawPhotoInset(ctx, x, y, s, s);
+    } else {
+      drawPolaroidPlaceholder(ctx, x, y, s, f);
+    }
+
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+
+    // Tag One — 클래식 기울임 필기체
+    ctx.fillStyle = f.ink;
+    ctx.font = "400 66px 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive";
+    ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 78);
+
+    // 손님 한 줄 메모
+    const memo = (state.polaroidMemo || "").trim();
+    if (memo) {
+      let size = 42;
+      const fontFor = (sz) => "400 " + sz + "px 'Caveat', 'Nanum Pen Script', 'Bradley Hand', cursive";
+      ctx.font = fontFor(size);
+      while (size > 20 && ctx.measureText(memo).width > 840) {
+        size -= 2;
+        ctx.font = fontFor(size);
+      }
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = f.ink;
+      ctx.fillText(memo, POLA_W / 2, POLA_BAND + 146);
+      ctx.globalAlpha = 1;
+    }
+
+    // 자동 날짜
+    drawTracked(ctx, polaroidDateText(), POLA_W / 2, POLA_BAND + 224, 4.2, f.sub);
+    ctx.restore();
+  }
+
+  // 폴라로이드용 예시 사진 — 따뜻한 실내 조명·보케 (텍스트 없는 사진 느낌)
+  function makePolaroidSample() {
+    const S = 1080;
+    const c = document.createElement("canvas");
+    c.width = S;
+    c.height = S;
+    const g = c.getContext("2d");
+
+    const bg = g.createLinearGradient(0, 0, S * 0.35, S);
+    bg.addColorStop(0, "#2C3A34");
+    bg.addColorStop(0.5, "#5F5142");
+    bg.addColorStop(1, "#C6A986");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, S, S);
+
+    const win = g.createRadialGradient(S * 0.74, S * 0.2, 20, S * 0.74, S * 0.2, S * 0.8);
+    win.addColorStop(0, "rgba(255, 244, 222, 0.5)");
+    win.addColorStop(1, "rgba(255, 244, 222, 0)");
+    g.fillStyle = win;
+    g.fillRect(0, 0, S, S);
+
+    // 번진 트리 실루엣
+    const tree = document.createElement("canvas");
+    tree.width = S;
+    tree.height = S;
+    const tg = tree.getContext("2d");
+    tg.fillStyle = "rgba(26, 44, 33, 0.88)";
+    for (let i = 0; i < 3; i++) {
+      const top = S * (0.14 + i * 0.19);
+      const halfW = S * (0.15 + i * 0.1);
+      tg.beginPath();
+      tg.moveTo(S * 0.5, top);
+      tg.lineTo(S * 0.5 - halfW, top + S * 0.32);
+      tg.lineTo(S * 0.5 + halfW, top + S * 0.32);
+      tg.closePath();
+      tg.fill();
+    }
+    tg.fillStyle = "rgba(44, 30, 20, 0.9)";
+    tg.fillRect(S * 0.47, S * 0.72, S * 0.06, S * 0.18);
+    let blurred = false;
+    try { g.filter = "blur(26px)"; blurred = g.filter === "blur(26px)"; } catch (e) { blurred = false; }
+    g.globalAlpha = blurred ? 1 : 0.7;
+    g.drawImage(tree, 0, 0);
+    g.filter = "none";
+    g.globalAlpha = 1;
+
+    const rand = rng(19);
+
+    // 트리 위 작은 전구
+    for (let i = 0; i < 28; i++) {
+      const t = rand();
+      const cx = S * (0.5 + (rand() - 0.5) * (0.16 + t * 0.3) * 2);
+      const cy = S * (0.24 + t * 0.58);
+      const r = (5 + rand() * 10) * 3.2;
+      const warm = rand() > 0.35 ? "255, 214, 150" : "255, 246, 222";
+      const rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+      rg.addColorStop(0, "rgba(" + warm + ", 0.95)");
+      rg.addColorStop(0.3, "rgba(" + warm + ", 0.4)");
+      rg.addColorStop(1, "rgba(" + warm + ", 0)");
+      g.fillStyle = rg;
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 배경 보케
+    for (let i = 0; i < 14; i++) {
+      const cx = rand() * S;
+      const cy = rand() * S * 0.55;
+      const r = 40 + rand() * 70;
+      const rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+      rg.addColorStop(0, "rgba(255, 236, 205, " + (0.05 + rand() * 0.09).toFixed(3) + ")");
+      rg.addColorStop(1, "rgba(255, 236, 205, 0)");
+      g.fillStyle = rg;
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    const vg = g.createRadialGradient(S * 0.5, S * 0.45, S * 0.2, S * 0.5, S * 0.5, S * 0.78);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(20, 12, 8, 0.42)");
+    g.fillStyle = vg;
+    g.fillRect(0, 0, S, S);
+
+    g.save();
+    for (let i = 0; i < 2400; i++) {
+      g.fillStyle = "rgba(255,255,255," + (0.01 + rand() * 0.028).toFixed(3) + ")";
+      g.fillRect(rand() * S, rand() * S, 1.4, 1.4);
+    }
+    g.restore();
+
+    const img = new Image();
+    img.onload = () => {
+      state.photos[0] = img;
+      renderSlots();
+      renderCanvas();
+    };
+    img.src = c.toDataURL("image/png");
+  }
+
   function renderCanvas() {
+    if (state.layout === "polaroid") {
+      renderPolaroid();
+      return;
+    }
     const t = THEMES[state.theme];
     const isStrip = state.layout === "strip";
     const W = isStrip ? 900 : 1200;
@@ -764,11 +1534,12 @@
   }
 
   function loadFiles(files, startIdx) {
-    const arr = Array.from(files).slice(0, 4);
+    const max = state.layout === "polaroid" ? 1 : 4;
+    const arr = Array.from(files).slice(0, max);
     if (!arr.length) return;
     let done = 0;
     arr.forEach((file, offset) => {
-      const idx = (startIdx + offset) % 4;
+      const idx = max === 1 ? 0 : (startIdx + offset) % 4;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -832,6 +1603,7 @@
   const openBtn = document.getElementById("openBtn");
 
   function nextEmptySlot() {
+    if (state.layout === "polaroid") return 0;
     for (let i = 0; i < 4; i++) if (!state.photos[i]) return i;
     return 0;
   }
@@ -847,6 +1619,10 @@
   });
   cameraInput.addEventListener("change", (e) => loadFiles(e.target.files, state.activeSlot));
   document.getElementById("sampleBtn").addEventListener("click", () => {
+    if (state.layout === "polaroid") {
+      makePolaroidSample();
+      return;
+    }
     for (let i = 0; i < 4; i++) makeSamplePhoto(i);
   });
   document.getElementById("resetBtn").addEventListener("click", () => {
@@ -867,12 +1643,34 @@
     renderCanvas();
   });
 
+  document.getElementById("polaroidPills").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-pola]");
+    if (!btn) return;
+    state.polaroid = btn.dataset.pola;
+    store.set("kb_polaroid", state.polaroid);
+    syncPills();
+    renderCanvas();
+  });
+
   document.getElementById("layoutPills").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-layout]");
     if (!btn) return;
     state.layout = btn.dataset.layout;
-    store.set("kb_layout", state.layout);
+    store.set("kb_layout_v2", state.layout);
+    state.activeSlot = 0;
     syncPills();
+    applyLayoutUI();
+  });
+
+  polaroidDateInput.addEventListener("change", () => {
+    state.polaroidDate = polaroidDateInput.value || todayISO();
+    store.set("kb_pola_date", state.polaroidDate);
+    renderCanvas();
+  });
+
+  polaroidMemoInput.addEventListener("input", () => {
+    state.polaroidMemo = polaroidMemoInput.value;
+    store.set("kb_pola_memo", state.polaroidMemo);
     renderCanvas();
   });
 
@@ -902,7 +1700,9 @@
     return new Blob([arr], { type: mime });
   }
 
-  const FILE_NAME = "kwonsebi-white-christmas-4cut.png";
+  function fileName() {
+    return state.layout === "polaroid" ? "tagone-christmas-polaroid.png" : "kwonsebi-white-christmas-4cut.png";
+  }
 
   // 저장: 아이폰·안드로이드는 공유 창(사진 앱 저장), 그 외에는 파일 다운로드
   downloadBtn.addEventListener("click", (e) => {
@@ -913,18 +1713,19 @@
       return;
     }
     e.preventDefault();
+    const name = fileName();
     const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
     try {
-      const file = new File([blob], FILE_NAME, { type: "image/png" });
+      const file = new File([blob], name, { type: "image/png" });
       if (isTouch && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "화이트 크리스마스 4컷" }).catch(() => {});
+        navigator.share({ files: [file], title: state.layout === "polaroid" ? "Tag One 크리스마스 폴라로이드" : "화이트 크리스마스 4컷" }).catch(() => {});
         return;
       }
     } catch (err) {}
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = FILE_NAME;
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -945,8 +1746,20 @@
   });
 
   syncPills();
+  applyLayoutUI();
   renderSlots();
   renderCanvas();
+
+  // 웹폰트(필기체·세리프)가 준비되면 한 번 더 그린다
+  if (document.fonts && document.fonts.load) {
+    Promise.all([
+      document.fonts.load("400 66px 'Pinyon Script'"),
+      document.fonts.load("400 42px 'Caveat'"),
+      document.fonts.load("400 29px 'Cormorant Garamond'")
+    ]).then(() => renderCanvas()).catch(() => {});
+  } else if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => renderCanvas()).catch(() => {});
+  }
 })();
 </script>
 </body>
