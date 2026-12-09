@@ -908,31 +908,33 @@
     g.lineJoin = "round";
 
     g.strokeStyle = color;
-    g.lineWidth = Math.max(1.6, size * 0.055);
+    g.lineWidth = Math.max(1.5, size * 0.05);
     g.beginPath();
     g.moveTo(0, 0);
-    g.quadraticCurveTo(size * 0.24, size * 0.5, size * 0.06, size * 1.02);
+    g.quadraticCurveTo(size * 0.22, size * 0.55, size * 0.04, size * 1.05);
     g.moveTo(0, 0);
-    g.quadraticCurveTo(-size * 0.3, size * 0.46, -size * 0.16, size * 0.94);
+    g.quadraticCurveTo(-size * 0.26, size * 0.5, -size * 0.14, size * 0.95);
     g.stroke();
 
+    g.fillStyle = color;
+
     g.beginPath();
-    g.ellipse(-size * 0.36, -size * 0.1, size * 0.34, size * 0.18, -0.55, 0, Math.PI * 2);
-    g.stroke();
+    g.ellipse(-size * 0.3, -size * 0.16, size * 0.27, size * 0.125, -0.5, 0, Math.PI * 2);
+    g.fill();
     g.beginPath();
-    g.ellipse(size * 0.36, -size * 0.1, size * 0.34, size * 0.18, 0.55, 0, Math.PI * 2);
-    g.stroke();
+    g.ellipse(size * 0.3, -size * 0.16, size * 0.27, size * 0.125, 0.5, 0, Math.PI * 2);
+    g.fill();
     g.beginPath();
-    g.ellipse(0, 0, size * 0.1, size * 0.13, 0, 0, Math.PI * 2);
-    g.stroke();
+    g.ellipse(0, 0, size * 0.09, size * 0.11, 0, 0, Math.PI * 2);
+    g.fill();
 
     g.strokeStyle = light;
-    g.lineWidth = Math.max(0.7, size * 0.02);
+    g.lineWidth = Math.max(0.7, size * 0.018);
     g.beginPath();
-    g.ellipse(-size * 0.36, -size * 0.15, size * 0.27, size * 0.11, -0.55, 0.5, 2.5);
+    g.ellipse(-size * 0.3, -size * 0.18, size * 0.19, size * 0.075, -0.5, 0.4, 2.6);
     g.stroke();
     g.beginPath();
-    g.ellipse(size * 0.36, -size * 0.15, size * 0.27, size * 0.11, 0.55, 0.5, 2.5);
+    g.ellipse(size * 0.3, -size * 0.18, size * 0.19, size * 0.075, 0.5, 0.4, 2.6);
     g.stroke();
     g.restore();
   }
