@@ -780,12 +780,12 @@
     },
     white: {
       label: "화이트 스노우",
-      paperTop: "#FDFEFF", paperBot: "#E7EDF5",
-      ink: "#2A3341", sub: "#78879A",
-      accent: "#AFC0D2", accentSoft: "rgba(175,192,210,0.45)",
-      fiber: "rgba(140,160,185,0.08)",
-      grain: "rgba(92,112,142,0.045)",
-      vignette: "rgba(120,140,165,0.10)",
+      paperTop: "#FBFCFE", paperBot: "#DFE7F0",
+      ink: "#2A3341", sub: "#6E7E92",
+      accent: "#9FB2C6", accentSoft: "rgba(150,170,190,0.45)",
+      fiber: "rgba(140,160,185,0.09)",
+      grain: "rgba(92,112,142,0.05)",
+      vignette: "rgba(110,132,160,0.13)",
       photoBase: "#EEF2F8",
       seed: 53
     }
@@ -852,23 +852,23 @@
 
   function scallopH(g, xa, xb, y, up) {
     const span = xb - xa;
-    const n = Math.max(2, Math.round(span / 30));
+    const n = Math.max(2, Math.round(span / 36));
     const step = span / n;
     for (let i = 0; i < n; i++) {
       g.beginPath();
-      g.arc(xa + step * (i + 0.5), y, step / 2 - 0.6, up ? Math.PI : 0, up ? Math.PI * 2 : Math.PI, false);
+      g.arc(xa + step * (i + 0.5), y, step / 2 - 1.2, up ? Math.PI : 0, up ? Math.PI * 2 : Math.PI, false);
       g.stroke();
     }
   }
 
   function scallopV(g, ya, yb, x, left) {
     const span = yb - ya;
-    const n = Math.max(2, Math.round(span / 30));
+    const n = Math.max(2, Math.round(span / 36));
     const step = span / n;
     for (let i = 0; i < n; i++) {
       g.beginPath();
-      if (left) g.arc(x, ya + step * (i + 0.5), step / 2 - 0.6, Math.PI / 2, Math.PI * 1.5, false);
-      else g.arc(x, ya + step * (i + 0.5), step / 2 - 0.6, Math.PI * 1.5, Math.PI * 2.5, false);
+      if (left) g.arc(x, ya + step * (i + 0.5), step / 2 - 1.2, Math.PI / 2, Math.PI * 1.5, false);
+      else g.arc(x, ya + step * (i + 0.5), step / 2 - 1.2, Math.PI * 1.5, Math.PI * 2.5, false);
       g.stroke();
     }
   }
@@ -961,13 +961,21 @@
         g.shadowOffsetY = 2;
       }
       g.beginPath();
-      g.moveTo(x + s + 4, ry + d);
+      g.moveTo(x + s - 6, ry + d);
       g.lineTo(rx + 54 + d, ry + d);
       g.quadraticCurveTo(rx + d, ry + d, rx + d, ry + 54 + d);
-      g.lineTo(rx + d, y + s + 4);
+      g.lineTo(rx + d, y + s - 6);
       g.lineWidth = width;
       g.globalAlpha = alpha;
       g.strokeStyle = color;
+      g.stroke();
+
+      // 사진 쪽으로 살짝 감기는 끝단
+      g.beginPath();
+      g.moveTo(x + s - 6, ry + d);
+      g.quadraticCurveTo(x + s + 2, ry + d + 3, x + s + 1, ry + d + 16);
+      g.moveTo(rx + d, y + s - 6);
+      g.quadraticCurveTo(rx + d + 3, y + s + 1, rx + d + 16, y + s + 1);
       g.stroke();
       g.restore();
     };
@@ -976,17 +984,17 @@
 
     // 실크 광택
     g.beginPath();
-    g.moveTo(x + s + 4, ry - 1);
+    g.moveTo(x + s - 6, ry - 1);
     g.lineTo(rx + 54, ry - 1);
     g.quadraticCurveTo(rx - 1, ry - 1, rx - 1, ry + 54);
-    g.lineTo(rx - 1, y + s + 4);
+    g.lineTo(rx - 1, y + s - 6);
     g.lineWidth = 1;
     g.globalAlpha = 0.3;
     g.strokeStyle = "rgba(255, 226, 214, 0.9)";
     g.stroke();
     g.globalAlpha = 1;
 
-    drawBow(g, rx + 2, ry + 2, 40, color, "rgba(255, 226, 214, 0.32)");
+    drawBow(g, rx + 4, ry + 4, 48, color, "rgba(255, 226, 214, 0.32)");
     g.restore();
 
     // 사진 둘레 얇은 버건디 실선
@@ -1011,24 +1019,20 @@
     g.strokeRect(x0, y0, x1 - x0, y1 - y0);
 
     g.strokeStyle = cream;
-    g.lineWidth = 1.7;
-    scallopH(g, x0, x1, y0 + 19, true);
-    scallopH(g, x0, x1, y1 - 19, false);
-    scallopV(g, y0 + 19, y1 - 19, x0 + 19, true);
-    scallopV(g, y0 + 19, y1 - 19, x1 - 19, false);
+    g.lineWidth = 1.6;
+    scallopH(g, x0, x1, y0 + 20, true);
+    scallopH(g, x0, x1, y1 - 20, false);
+    scallopV(g, y0 + 20, y1 - 20, x0 + 20, true);
+    scallopV(g, y0 + 20, y1 - 20, x1 - 20, false);
 
-    g.strokeStyle = creamSoft;
-    g.lineWidth = 1;
-    g.strokeRect(x0 + 32, y0 + 32, (x1 - x0) - 64, (y1 - y0) - 64);
-
-    g.fillStyle = "rgba(238, 229, 210, 0.5)";
-    for (let x = x0 + 34; x <= x1 - 34; x += 29) {
-      g.beginPath(); g.arc(x, y0 + 9, 1.6, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(x, y1 - 9, 1.6, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(238, 229, 210, 0.45)";
+    for (let x = x0 + 40; x <= x1 - 40; x += 44) {
+      g.beginPath(); g.arc(x, y0 + 10, 1.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(x, y1 - 10, 1.5, 0, Math.PI * 2); g.fill();
     }
-    for (let y = y0 + 34; y <= y1 - 34; y += 29) {
-      g.beginPath(); g.arc(x0 + 9, y, 1.6, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(x1 - 9, y, 1.6, 0, Math.PI * 2); g.fill();
+    for (let y = y0 + 40; y <= y1 - 40; y += 44) {
+      g.beginPath(); g.arc(x0 + 10, y, 1.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(x1 - 10, y, 1.5, 0, Math.PI * 2); g.fill();
     }
     g.restore();
 
@@ -1073,19 +1077,18 @@
 
   function drawHollyFrame(g, f) {
     g.save();
-    g.setLineDash([13, 10]);
-    g.lineWidth = 1.9;
+    g.setLineDash([12, 9]);
+    g.lineWidth = 2.1;
     g.lineCap = "round";
-    g.strokeStyle = "rgba(240, 226, 205, 0.42)";
+    g.strokeStyle = "rgba(240, 226, 205, 0.5)";
     g.strokeRect(34, 34, POLA_W - 68, POLA_H - 68);
     g.setLineDash([]);
     g.restore();
 
     const flakes = [
-      [POLA_W - 96, 34, 15, 0.4],
-      [POLA_W / 2 - 210, 32, 10, 0.26],
-      [104, POLA_H - 100, 15, 0.28],
-      [POLA_W - 110, POLA_H - 94, 12, 0.24]
+      [POLA_W - 100, 34, 16, 0.45],
+      [POLA_W / 2 - 210, 32, 10, 0.28],
+      [104, POLA_H - 104, 15, 0.3]
     ];
     flakes.forEach(function (fp) {
       g.save();
@@ -1094,13 +1097,14 @@
       g.restore();
     });
 
+    // 하단 오른쪽 모서리의 작은 홀리
     g.save();
-    g.globalAlpha = 0.72;
-    drawHolly(g, POLA_W / 2 + 232, 1078, 34, "rgba(240, 226, 205, 0.9)");
+    g.globalAlpha = 0.7;
+    drawHolly(g, POLA_W - 108, POLA_H - 104, 38, "rgba(240, 226, 205, 0.9)");
     g.restore();
 
     g.save();
-    g.strokeStyle = "rgba(240, 226, 205, 0.2)";
+    g.strokeStyle = "rgba(240, 226, 205, 0.22)";
     g.lineWidth = 1.1;
     g.strokeRect(POLA_PAD - 11, POLA_PAD - 11, POLA_SIDE + 22, POLA_SIDE + 22);
     g.restore();
@@ -1109,37 +1113,47 @@
   // 4) 화이트 스노우
   function drawSnowFrame(g, f) {
     const silver = g.createLinearGradient(0, 0, POLA_W, POLA_H);
-    silver.addColorStop(0, "#C3D1E0");
-    silver.addColorStop(0.42, "#F3F7FB");
-    silver.addColorStop(0.72, "#B8C8DA");
-    silver.addColorStop(1, "#D8E2EC");
+    silver.addColorStop(0, "#9DAFC3");
+    silver.addColorStop(0.4, "#E7EEF6");
+    silver.addColorStop(0.68, "#8FA5BC");
+    silver.addColorStop(1, "#BAC9D9");
 
     g.save();
     g.strokeStyle = silver;
-    g.lineWidth = 1.7;
+    g.lineWidth = 2;
     g.strokeRect(28, 28, POLA_W - 56, POLA_H - 56);
-    g.globalAlpha = 0.6;
+    g.globalAlpha = 0.7;
+    g.lineWidth = 1.1;
+    g.strokeRect(43, 43, POLA_W - 86, POLA_H - 86);
+    g.restore();
+
+    // 은박 느낌의 얇은 하이라이트
+    g.save();
+    g.strokeStyle = "rgba(255,255,255,0.85)";
     g.lineWidth = 1;
-    g.strokeRect(41, 41, POLA_W - 82, POLA_H - 82);
+    g.beginPath();
+    g.moveTo(30, 30);
+    g.lineTo(POLA_W - 30, 30);
+    g.stroke();
     g.restore();
 
     g.save();
-    g.strokeStyle = "rgba(174, 192, 212, 0.46)";
+    g.strokeStyle = "rgba(150, 170, 192, 0.5)";
     g.lineWidth = 1.1;
     g.strokeRect(POLA_PAD - 11, POLA_PAD - 11, POLA_SIDE + 22, POLA_SIDE + 22);
     g.restore();
 
     const flakes = [
-      [POLA_W - 98, 34, 16, 0.42],
-      [POLA_W / 2 - 150, 30, 10, 0.28],
-      [104, POLA_H - 100, 15, 0.26],
-      [POLA_W - 112, POLA_H - 92, 12, 0.24],
-      [POLA_W / 2 + 318, 1200, 9, 0.2]
+      [POLA_W - 98, 34, 18, 0.5],
+      [POLA_W / 2 - 150, 30, 11, 0.3],
+      [104, POLA_H - 102, 16, 0.32],
+      [POLA_W - 116, POLA_H - 94, 13, 0.28],
+      [POLA_W / 2 + 318, 1200, 10, 0.22]
     ];
     flakes.forEach(function (fp) {
       g.save();
       g.globalAlpha = fp[3];
-      drawSnowflake(g, fp[0], fp[1], fp[2], "#98AEC4", 1.05);
+      drawSnowflake(g, fp[0], fp[1], fp[2], "#8497AD", 1.1);
       g.restore();
     });
   }
@@ -1290,8 +1304,8 @@
 
     // Tag One — 클래식 기울임 필기체
     ctx.fillStyle = f.ink;
-    ctx.font = "400 66px 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive";
-    ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 78);
+    ctx.font = "400 72px 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive";
+    ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 84);
 
     // 손님 한 줄 메모
     const memo = (state.polaroidMemo || "").trim();
