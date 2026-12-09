@@ -1379,7 +1379,7 @@
   }
 
   function drawBandOrnament(g, f) {
-    const cy = POLA_BAND + 212;
+    const cy = POLA_BAND + 202;
     const cx = POLA_W / 2;
     g.save();
     g.strokeStyle = f.accentSoft;
@@ -1534,18 +1534,18 @@
       }
       ctx.globalAlpha = 0.94;
       ctx.fillStyle = f.ink;
-      ctx.fillText(memo, POLA_W / 2, POLA_BAND + 104);
+      ctx.fillText(memo, POLA_W / 2, POLA_BAND + 96);
       ctx.globalAlpha = 1;
     }
 
     // 그 아래 날짜
-    drawTracked(ctx, polaroidDateText(), POLA_W / 2, memo ? POLA_BAND + 170 : POLA_BAND + 120, 4.2, f.sub);
+    drawTracked(ctx, polaroidDateText(), POLA_W / 2, memo ? POLA_BAND + 160 : POLA_BAND + 112, 4.2, f.sub);
 
     // 맨 아래: Tag One 필기체 로고 — 작고 은은하게
     ctx.globalAlpha = 0.42;
     ctx.fillStyle = f.ink;
     ctx.font = "400 40px 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive";
-    ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 262);
+    ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 246);
     ctx.globalAlpha = 1;
     ctx.restore();
   }
