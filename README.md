@@ -17,6 +17,11 @@
 - `index.html` — 페이지 전체(HTML/CSS/JS 한 파일). 사진은 서버로 전송되지 않고 브라우저 안에서만 합성됩니다.
 - 외부 라이브러리·CDN 없음. GitHub Pages(브랜치 `main`, 루트)로 배포됩니다.
 
+## 배포
+
+- GitHub Pages 소스 브랜치는 **`gh-pages`** 입니다. `main`을 수정한 뒤에는 `git push origin main:gh-pages` 로 두 브랜치를 함께 맞춰야 사이트에 반영됩니다.
+- 푸시 후 30초~1분 안에 https://yug0725.github.io/photobooth/ 에 반영됩니다.
+
 ## 참고
 
 - QR 이미지: `yug0725.github.io/photobooth/` (오류 복원 등급 H)
