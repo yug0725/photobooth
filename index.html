@@ -11,7 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@400;500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -259,6 +260,13 @@
     margin: 10px 0 6px;
   }
   .field-label:first-of-type { margin-top: 0; }
+  /* 폴라로이드 하단 메모 — 픽셀/도트 느낌 */
+  #polaroidMemoInput {
+    font-family: "Silkscreen", "Press Start 2P", "Galmuri11", monospace;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    padding: 12px;
+  }
   input[type="date"].text-input {
     min-height: 42px;
     -webkit-appearance: none;
@@ -1307,13 +1315,13 @@
     ctx.font = "400 72px 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive";
     ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 84);
 
-    // 손님 한 줄 메모
+    // 손님 한 줄 메모 — 픽셀/도트 폰트
     const memo = (state.polaroidMemo || "").trim();
     if (memo) {
-      let size = 42;
-      const fontFor = (sz) => "400 " + sz + "px 'Caveat', 'Nanum Pen Script', 'Bradley Hand', cursive";
+      let size = 36;
+      const fontFor = (sz) => "400 " + sz + "px 'Silkscreen', 'Press Start 2P', 'Galmuri11', monospace";
       ctx.font = fontFor(size);
-      while (size > 20 && ctx.measureText(memo).width > 840) {
+      while (size > 16 && ctx.measureText(memo).width > 840) {
         size -= 2;
         ctx.font = fontFor(size);
       }
@@ -1767,8 +1775,11 @@
   // 웹폰트(필기체·세리프)가 준비되면 한 번 더 그린다
   if (document.fonts && document.fonts.load) {
     Promise.all([
-      document.fonts.load("400 66px 'Pinyon Script'"),
-      document.fonts.load("400 42px 'Caveat'"),
+      document.fonts.load("400 72px 'Pinyon Script'"),
+      document.fonts.load("400 36px 'Silkscreen'"),
+      document.fonts.load("700 36px 'Silkscreen'"),
+      document.fonts.load("400 36px 'Press Start 2P'"),
+      document.fonts.load("400 20px 'Galmuri11'"),
       document.fonts.load("400 29px 'Cormorant Garamond'")
     ]).then(() => renderCanvas()).catch(() => {});
   } else if (document.fonts && document.fonts.ready) {
