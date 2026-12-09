@@ -903,41 +903,57 @@
   function drawBow(g, cx, cy, size, color, light) {
     g.save();
     g.translate(cx, cy);
-    g.rotate(-Math.PI / 4.5);
+    g.rotate(-0.16);
     g.lineCap = "round";
     g.lineJoin = "round";
 
+    // 두 꼬리 (여리여리하게 아래로)
     g.strokeStyle = color;
-    g.lineWidth = Math.max(1.5, size * 0.05);
+    g.lineWidth = Math.max(1.8, size * 0.07);
     g.beginPath();
     g.moveTo(0, 0);
-    g.quadraticCurveTo(size * 0.22, size * 0.55, size * 0.04, size * 1.05);
+    g.bezierCurveTo(-4, size * 0.6, -14, size * 1.2, -10, size * 1.68);
+    g.stroke();
+    g.beginPath();
     g.moveTo(0, 0);
-    g.quadraticCurveTo(-size * 0.26, size * 0.5, -size * 0.14, size * 0.95);
+    g.bezierCurveTo(6, size * 0.5, 3, size * 1.0, 6, size * 1.45);
     g.stroke();
 
+    // 고리 두 개 — 매듭에서 바깥으로 넓어지는 리본 루프
+    const L = size, Hh = size * 0.62;
     g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.bezierCurveTo(-L * 0.34, -Hh * 0.72, -L * 0.82, -Hh * 0.94, -L * 0.98, -Hh * 0.22);
+    g.bezierCurveTo(-L * 1.02, Hh * 0.22, -L * 0.5, Hh * 0.36, 0, 0);
+    g.closePath();
+    g.fill();
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.bezierCurveTo(L * 0.34, -Hh * 0.72, L * 0.82, -Hh * 0.94, L * 0.98, -Hh * 0.22);
+    g.bezierCurveTo(L * 1.02, Hh * 0.22, L * 0.5, Hh * 0.36, 0, 0);
+    g.closePath();
+    g.fill();
 
+    // 매듭
     g.beginPath();
-    g.ellipse(-size * 0.3, -size * 0.16, size * 0.27, size * 0.125, -0.5, 0, Math.PI * 2);
-    g.fill();
-    g.beginPath();
-    g.ellipse(size * 0.3, -size * 0.16, size * 0.27, size * 0.125, 0.5, 0, Math.PI * 2);
-    g.fill();
-    g.beginPath();
-    g.ellipse(0, 0, size * 0.09, size * 0.11, 0, 0, Math.PI * 2);
+    g.ellipse(0, 0, size * 0.12, size * 0.14, 0, 0, Math.PI * 2);
     g.fill();
 
+    // 광택
     g.strokeStyle = light;
-    g.lineWidth = Math.max(0.7, size * 0.018);
+    g.lineWidth = Math.max(0.8, size * 0.022);
     g.beginPath();
-    g.ellipse(-size * 0.3, -size * 0.18, size * 0.19, size * 0.075, -0.5, 0.4, 2.6);
+    g.moveTo(-L * 0.22, -Hh * 0.3);
+    g.bezierCurveTo(-L * 0.5, -Hh * 0.68, -L * 0.8, -Hh * 0.6, -L * 0.85, -Hh * 0.28);
     g.stroke();
     g.beginPath();
-    g.ellipse(size * 0.3, -size * 0.18, size * 0.19, size * 0.075, 0.5, 0.4, 2.6);
+    g.moveTo(L * 0.22, -Hh * 0.3);
+    g.bezierCurveTo(L * 0.5, -Hh * 0.68, L * 0.8, -Hh * 0.6, L * 0.85, -Hh * 0.28);
     g.stroke();
     g.restore();
   }
+
 
   // 1) 오트밀 리본
   function drawRibbonFrame(g, f) {
@@ -971,7 +987,7 @@
     g.lineWidth = 0.9;
     path(-1.2);
 
-    drawBow(g, rx + 3, ry + 3, 50, color, "rgba(255, 232, 222, 0.42)");
+    drawBow(g, rx + 6, ry + 6, 44, color, "rgba(255, 232, 222, 0.42)");
     g.restore();
 
     // 사진 둘레 얇은 버건디 실선
