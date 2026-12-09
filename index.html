@@ -762,6 +762,7 @@
       grain: "rgba(112,90,60,0.05)",
       vignette: "rgba(122,98,66,0.11)",
       photoBase: "#F1E8D7",
+      weave: true,
       seed: 11
     },
     forest: {
@@ -807,6 +808,46 @@
     };
   }
 
+  // 오트밀 린넨 타일 — 가로·세로 실을 엮은 미세 직조. 한 번만 만들어 패턴으로 깐다.
+  let linenTile = null;
+  function getLinenTile() {
+    if (linenTile) return linenTile;
+    const T = 168, P = 7;            // 타일 크기 / 실 간격
+    const c = document.createElement("canvas");
+    c.width = T;
+    c.height = T;
+    const g = c.getContext("2d");
+    const rand = rng(97);
+
+    // 가로 실 — 한 올마다 밝은 면과 그늘진 면을 나눠 직조의 오돌토돌함을 낸다
+    for (let y = 0; y < T; y += P) {
+      const a = 0.030 + rand() * 0.042;
+      g.fillStyle = "rgba(126, 100, 64," + a.toFixed(3) + ")";
+      g.fillRect(0, y, T, P * 0.5);
+      g.fillStyle = "rgba(255, 250, 238," + (a * 0.95).toFixed(3) + ")";
+      g.fillRect(0, y + P * 0.5, T, P * 0.5);
+    }
+    // 세로 실 — 가로 실 사이로 교차하며 결을 만든다
+    for (let x = 0; x < T; x += P) {
+      const a = 0.034 + rand() * 0.046;
+      g.fillStyle = "rgba(116, 92, 58," + a.toFixed(3) + ")";
+      g.fillRect(x, 0, P * 0.44, T);
+      g.fillStyle = "rgba(255, 252, 242," + (a * 0.9).toFixed(3) + ")";
+      g.fillRect(x + P * 0.44, 0, P * 0.30, T);
+    }
+    // 슬럽 — 실 굵기가 고르지 않은 린넨 특유의 결
+    for (let i = 0; i < 40; i++) {
+      const x = Math.floor(rand() * (T / P)) * P;
+      const y = Math.floor(rand() * (T / P)) * P;
+      g.fillStyle = rand() > 0.5
+        ? "rgba(255, 252, 244," + (0.05 + rand() * 0.06).toFixed(3) + ")"
+        : "rgba(120, 96, 62," + (0.035 + rand() * 0.05).toFixed(3) + ")";
+      g.fillRect(x, y, P * (0.4 + rand()), P * (0.4 + rand()));
+    }
+    linenTile = c;
+    return c;
+  }
+
   // 인쇄 종이 느낌: 은은한 그라데이션 + 미세 그레인 + 섬유 결 + 비네팅
   function drawPaper(g, f) {
     const grad = g.createLinearGradient(POLA_W * 0.12, 0, POLA_W * 0.88, POLA_H);
@@ -816,6 +857,15 @@
     g.fillRect(0, 0, POLA_W, POLA_H);
 
     const rand = rng(f.seed);
+
+    // 오트밀은 종이 전체가 린넨 직조
+    if (f.weave) {
+      g.save();
+      g.globalAlpha = 0.92;
+      g.fillStyle = g.createPattern(getLinenTile(), "repeat");
+      g.fillRect(0, 0, POLA_W, POLA_H);
+      g.restore();
+    }
 
     g.save();
     for (let i = 0; i < 3200; i++) {
@@ -832,7 +882,8 @@
     g.save();
     g.strokeStyle = f.fiber;
     g.lineWidth = 1;
-    for (let i = 0; i < 64; i++) {
+    const fiberCount = f.weave ? 16 : 64;
+    for (let i = 0; i < fiberCount; i++) {
       const x = rand() * POLA_W;
       const y = rand() * POLA_H;
       const len = 24 + rand() * 78;
@@ -907,50 +958,159 @@
     g.restore();
   }
 
-  // 얇고 여리여리한 끈 리본 — 선으로만 그린 작은 매듭
-  function drawBow(g, cx, cy, size, color, light) {
+  /* ---------- 버건디 벨벳 소재 ---------- */
+  const VELVET = {
+    base: "rgba(97, 24, 38, 1)",
+    warm: "rgba(134, 50, 64, 0.92)",
+    hem: "rgba(122, 40, 56, 0.26)"
+  };
+
+  // 벨벳 끈 한 가닥: 넓고 옅은 기모 번짐 → 깊은 바탕 → 가운데가 부드럽게 밝은 코어 → 스치는 광택
+  function velvetStroke(g, pathFn, w) {
+    g.save();
+    g.lineCap = "round";
+    g.lineJoin = "round";
+
+    // 1) 보풀 경계 — 끈 둘레로 번지는 부드러운 그림자
+    g.shadowColor = "rgba(88, 18, 31, 0.5)";
+    g.shadowBlur = 7;
+    g.strokeStyle = "rgba(96, 24, 38, 0.24)";
+    g.lineWidth = w + 3.2;
+    pathFn(g);
+    g.stroke();
+    g.shadowBlur = 0;
+    g.shadowColor = "transparent";
+
+    // 2) 바탕 — 깊은 버건디
+    g.strokeStyle = VELVET.base;
+    g.lineWidth = w;
+    pathFn(g);
+    g.stroke();
+
+    // 3) 가운데가 살짝 밝은 벨벳 코어 (둥글게 부푼 끈 느낌)
+    g.strokeStyle = VELVET.warm;
+    g.lineWidth = w * 0.5;
+    pathFn(g);
+    g.stroke();
+
+    // 4) 왼쪽 위에서 스치는 은은한 벨벳 광택
+    g.translate(-w * 0.26, -w * 0.26);
+    g.strokeStyle = "rgba(214, 152, 160, 0.22)";
+    g.lineWidth = Math.max(0.7, w * 0.28);
+    pathFn(g);
+    g.stroke();
+    g.restore();
+  }
+
+  // 보풀 — 끈을 따라 아주 짧은 기모가 양옆으로 보송하게 삐져나오게
+  function velvetNap(g, x0, y0, x1, y1, w, rand) {
+    const dx = x1 - x0, dy = y1 - y0;
+    const len = Math.hypot(dx, dy);
+    if (!len) return;
+    const nx = -dy / len, ny = dx / len;
+    const n = Math.floor(len / 3.4);
+    g.save();
+    g.lineCap = "round";
+    for (let i = 0; i < n; i++) {
+      const t = (i + rand() * 0.9) / n;
+      const px = x0 + dx * t + nx * (rand() - 0.5) * w * 0.45;
+      const py = y0 + dy * t + ny * (rand() - 0.5) * w * 0.45;
+      const a = 0.09 + rand() * 0.13;
+      g.strokeStyle = rand() > 0.45
+        ? "rgba(176, 104, 114," + a.toFixed(3) + ")"
+        : "rgba(52, 10, 19," + (a * 0.95).toFixed(3) + ")";
+      g.lineWidth = 0.6 + rand() * 0.5;
+      const f = w * (0.5 + rand() * 0.8);
+      g.beginPath();
+      g.moveTo(px, py);
+      g.lineTo(px + nx * f, py + ny * f);
+      g.stroke();
+      if (rand() > 0.55) {
+        g.beginPath();
+        g.moveTo(px, py);
+        g.lineTo(px - nx * f * 0.75, py - ny * f * 0.75);
+        g.stroke();
+      }
+    }
+    g.restore();
+  }
+
+  // 얇고 여리여리한 매듭 — 두께·형태는 그대로, 재질만 버건디 벨벳으로
+  function drawBow(g, cx, cy, size) {
+    const rand = rng(7);
+    const L = size, Hh = size * 0.62;
     g.save();
     g.translate(cx, cy);
     g.rotate(-0.16);
     g.lineCap = "round";
     g.lineJoin = "round";
 
-    // 두 꼬리 (여리여리하게 아래로)
-    g.strokeStyle = color;
-    g.lineWidth = Math.max(1.8, size * 0.07);
-    g.beginPath();
-    g.moveTo(0, 0);
-    g.bezierCurveTo(-4, size * 0.6, -14, size * 1.2, -10, size * 1.68);
-    g.stroke();
-    g.beginPath();
-    g.moveTo(0, 0);
-    g.bezierCurveTo(6, size * 0.5, 3, size * 1.0, 6, size * 1.45);
-    g.stroke();
+    // 두 꼬리 — 벨벳 끈
+    velvetStroke(function (gg) {
+      gg.beginPath();
+      gg.moveTo(0, 0);
+      gg.bezierCurveTo(-4, size * 0.6, -14, size * 1.2, -10, size * 1.68);
+      gg.moveTo(0, 0);
+      gg.bezierCurveTo(6, size * 0.5, 3, size * 1.0, 6, size * 1.45);
+    }, Math.max(1.8, size * 0.07));
 
-    // 고리 두 개 — 매듭에서 바깥으로 넓어지는 리본 루프
-    const L = size, Hh = size * 0.62;
-    g.fillStyle = color;
-    g.beginPath();
-    g.moveTo(0, 0);
-    g.bezierCurveTo(-L * 0.34, -Hh * 0.72, -L * 0.82, -Hh * 0.94, -L * 0.98, -Hh * 0.22);
-    g.bezierCurveTo(-L * 1.02, Hh * 0.22, -L * 0.5, Hh * 0.36, 0, 0);
-    g.closePath();
-    g.fill();
-    g.beginPath();
-    g.moveTo(0, 0);
-    g.bezierCurveTo(L * 0.34, -Hh * 0.72, L * 0.82, -Hh * 0.94, L * 0.98, -Hh * 0.22);
-    g.bezierCurveTo(L * 1.02, Hh * 0.22, L * 0.5, Hh * 0.36, 0, 0);
-    g.closePath();
-    g.fill();
+    // 고리 두 개 — 매듭에서 바깥으로 넓어지는 벨벳 패널
+    const loop = function (gg, sx) {
+      gg.beginPath();
+      gg.moveTo(0, 0);
+      gg.bezierCurveTo(sx * L * 0.34, -Hh * 0.72, sx * L * 0.82, -Hh * 0.94, sx * L * 0.98, -Hh * 0.22);
+      gg.bezierCurveTo(sx * L * 1.02, Hh * 0.22, sx * L * 0.5, Hh * 0.36, 0, 0);
+      gg.closePath();
+    };
 
-    // 매듭
+    [-1, 1].forEach(function (sx) {
+      const lg = g.createLinearGradient(sx * L * 0.95, -Hh * 0.85, sx * L * 0.08, Hh * 0.35);
+      lg.addColorStop(0, "rgba(64, 11, 21, 0.97)");
+      lg.addColorStop(0.42, "rgba(126, 43, 58, 0.97)");
+      lg.addColorStop(0.72, "rgba(96, 25, 39, 0.97)");
+      lg.addColorStop(1, "rgba(58, 8, 18, 0.97)");
+      g.save();
+      g.shadowColor = "rgba(88, 18, 31, 0.45)";
+      g.shadowBlur = 5;
+      g.fillStyle = lg;
+      loop(g, sx);
+      g.fill();
+      g.restore();
+    });
+
+    // 고리 안쪽 — 벨벳 결(보송한 올)
+    g.save();
+    g.beginPath();
+    loop(g, 1);
+    loop(g, -1);
+    g.clip();
+    for (let i = 0; i < 320; i++) {
+      const px = (rand() * 2.1 - 1.05) * L;
+      const py = (rand() * 1.45 - 0.95) * Hh;
+      const a = 0.05 + rand() * 0.1;
+      g.strokeStyle = rand() > 0.5
+        ? "rgba(206, 140, 150," + a.toFixed(3) + ")"
+        : "rgba(48, 8, 16," + (a * 1.1).toFixed(3) + ")";
+      g.lineWidth = 0.6 + rand() * 0.6;
+      g.beginPath();
+      g.moveTo(px, py);
+      g.lineTo(px + (rand() - 0.5) * 3, py + 1.4 + rand() * 2.2);
+      g.stroke();
+    }
+    g.restore();
+
+    // 매듭 — 가운데가 밝은 둥근 벨벳
+    const kg = g.createRadialGradient(-size * 0.03, -size * 0.04, 0.5, 0, 0, size * 0.17);
+    kg.addColorStop(0, "rgba(150, 64, 78, 1)");
+    kg.addColorStop(1, "rgba(74, 16, 27, 1)");
+    g.fillStyle = kg;
     g.beginPath();
     g.ellipse(0, 0, size * 0.12, size * 0.14, 0, 0, Math.PI * 2);
     g.fill();
 
-    // 광택
-    g.strokeStyle = light;
-    g.lineWidth = Math.max(0.8, size * 0.022);
+    // 고리 위로 은은하게 흐르는 벨벳 광택
+    g.strokeStyle = "rgba(216, 156, 164, 0.20)";
+    g.lineWidth = Math.max(0.8, size * 0.026);
     g.beginPath();
     g.moveTo(-L * 0.22, -Hh * 0.3);
     g.bezierCurveTo(-L * 0.5, -Hh * 0.68, -L * 0.8, -Hh * 0.6, -L * 0.85, -Hh * 0.28);
@@ -962,41 +1122,42 @@
     g.restore();
   }
 
+  // 오트밀 커프스 — 사진 창 위쪽 크림·버건디 가로 스트라이프 띠
+  function drawCuffBand(g) {
+    const y0 = 12, h = 36;
+    g.save();
+    const bg = g.createLinearGradient(0, y0, 0, y0 + h);
+    bg.addColorStop(0, "rgba(249, 242, 229, 0.94)");
+    bg.addColorStop(1, "rgba(238, 226, 205, 0.94)");
+    g.fillStyle = bg;
+    g.fillRect(0, y0, POLA_W, h);
+
+    // 버건디 가로 스트라이프
+    g.fillStyle = "rgba(109, 34, 51, 0.5)";
+    for (let yy = y0 + 5; yy < y0 + h - 3; yy += 7) {
+      g.fillRect(0, yy, POLA_W, 2);
+    }
+    // 띠 위아래 헤어라인
+    g.fillStyle = "rgba(109, 34, 51, 0.66)";
+    g.fillRect(0, y0, POLA_W, 1.3);
+    g.fillRect(0, y0 + h - 1.3, POLA_W, 1.3);
+
+    // 같은 린넨 결을 띠에도 얹어 종이와 이어지게
+    g.globalAlpha = 0.55;
+    g.fillStyle = g.createPattern(getLinenTile(), "repeat");
+    g.fillRect(0, y0, POLA_W, h);
+    g.restore();
+  }
 
   // 1) 오트밀 리본
   function drawRibbonFrame(g, f) {
     const x = POLA_PAD, y = POLA_PAD, s = POLA_SIDE;
     const off = 14;
     const rx = x - off, ry = y - off;
-    const color = "rgba(122, 38, 56, 0.82)";
+    const rand = rng(41);
 
-    g.save();
-    g.lineCap = "round";
-    g.lineJoin = "round";
-
-    const path = (d) => {
-      g.beginPath();
-      g.moveTo(x + s - 4, ry + d);
-      g.lineTo(rx + 52 + d, ry + d);
-      g.quadraticCurveTo(rx + d, ry + d, rx + d, ry + 52 + d);
-      g.lineTo(rx + d, y + s - 4);
-      g.stroke();
-    };
-
-    g.strokeStyle = color;
-    g.lineWidth = 3.2;
-    path(0);
-    g.globalAlpha = 0.4;
-    g.lineWidth = 1;
-    path(9);
-    g.globalAlpha = 1;
-
-    g.strokeStyle = "rgba(255, 232, 222, 0.3)";
-    g.lineWidth = 0.9;
-    path(-1.2);
-
-    drawBow(g, rx + 6, ry + 6, 44, color, "rgba(255, 232, 222, 0.42)");
-    g.restore();
+    // 상단 커프스 띠
+    drawCuffBand(g);
 
     // 사진 둘레 얇은 버건디 실선
     g.save();
@@ -1004,6 +1165,34 @@
     g.lineWidth = 1.2;
     g.strokeRect(x - 2, y - 2, s + 4, s + 4);
     g.restore();
+
+    // 사진 위·왼쪽을 감아 내려오는 벨벳 끈
+    const cord = function (gg) {
+      gg.beginPath();
+      gg.moveTo(x + s - 4, ry);
+      gg.lineTo(rx + 52, ry);
+      gg.quadraticCurveTo(rx, ry, rx, ry + 52);
+      gg.lineTo(rx, y + s - 4);
+    };
+    velvetStroke(g, cord, 3.2);
+
+    // 끈 흐름을 따라 흐트러진 보풀
+    velvetNap(g, rx + 58, ry, x + s - 10, ry, 3.2, rand);
+    velvetNap(g, rx, ry + 58, rx, y + s - 12, 3.2, rand);
+
+    // 끈 옆으로 한 올 더 지나는 흐릿한 헴 라인 (얇게)
+    g.save();
+    g.strokeStyle = VELVET.hem;
+    g.lineWidth = 0.9;
+    g.beginPath();
+    g.moveTo(x + s - 4, ry + 9);
+    g.lineTo(rx + 61, ry + 9);
+    g.quadraticCurveTo(rx + 9, ry + 9, rx + 9, ry + 61);
+    g.lineTo(rx + 9, y + s - 4);
+    g.stroke();
+    g.restore();
+
+    drawBow(g, rx + 6, ry + 6, 44);
   }
 
   // 2) 포레스트 레이스
@@ -1167,7 +1356,7 @@
   }
 
   function drawBandOrnament(g, f) {
-    const cy = 1194;
+    const cy = POLA_BAND + 212;
     const cx = POLA_W / 2;
     g.save();
     g.strokeStyle = f.accentSoft;
@@ -1310,29 +1499,31 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
 
-    // Tag One — 클래식 기울임 필기체
-    ctx.fillStyle = f.ink;
-    ctx.font = "400 72px 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive";
-    ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 84);
-
-    // 손님 한 줄 메모 — 픽셀/도트 폰트
+    // 위쪽 메인 자리: 한 줄 메모 — 픽셀/도트 폰트
     const memo = (state.polaroidMemo || "").trim();
     if (memo) {
-      let size = 36;
+      let size = 46;
       const fontFor = (sz) => "400 " + sz + "px 'Silkscreen', 'Press Start 2P', 'Galmuri11', monospace";
       ctx.font = fontFor(size);
-      while (size > 16 && ctx.measureText(memo).width > 840) {
+      while (size > 16 && ctx.measureText(memo).width > 830) {
         size -= 2;
         ctx.font = fontFor(size);
       }
-      ctx.globalAlpha = 0.92;
+      ctx.globalAlpha = 0.94;
       ctx.fillStyle = f.ink;
-      ctx.fillText(memo, POLA_W / 2, POLA_BAND + 146);
+      ctx.fillText(memo, POLA_W / 2, POLA_BAND + 104);
       ctx.globalAlpha = 1;
     }
 
-    // 자동 날짜
-    drawTracked(ctx, polaroidDateText(), POLA_W / 2, POLA_BAND + 224, 4.2, f.sub);
+    // 그 아래 날짜
+    drawTracked(ctx, polaroidDateText(), POLA_W / 2, memo ? POLA_BAND + 170 : POLA_BAND + 120, 4.2, f.sub);
+
+    // 맨 아래: Tag One 필기체 로고 — 작고 은은하게
+    ctx.globalAlpha = 0.42;
+    ctx.fillStyle = f.ink;
+    ctx.font = "400 40px 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive";
+    ctx.fillText("Tag One", POLA_W / 2, POLA_BAND + 262);
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
 
