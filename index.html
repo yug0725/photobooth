@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>❄️ 권세비 화이트 크리스마스 포토부스</title>
+<meta name="description" content="태그원 화이트 크리스마스 4컷 포토부스 — 사진을 넣고 프레임과 필터를 골라 저장하세요.">
+<meta name="theme-color" content="#f4f7fb">
+<meta property="og:title" content="White Christmas 4-Cut · 권세비의 컨셉상점">
+<meta property="og:description" content="태그원 화이트 크리스마스 4컷 포토부스">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: rgba(255, 255, 255, 0.88);
+    --surface-solid: #ffffff;
+    --ink: #1c2434;
+    --muted: #64748b;
+    --line: #dbe4f0;
+    --accent: #3b5998;
+    --silver: #9fb3cc;
+    --red: #b93838;
+    --gold: #b8964c;
+    --shadow: 0 14px 38px rgba(28, 36, 52, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1623;
+      --surface: rgba(24, 34, 52, 0.9);
+      --surface-solid: #182234;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #29364d;
+      --accent: #7da2e0;
+      --silver: #647b99;
+      --shadow: 0 14px 38px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.9), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(203, 222, 245, 0.55), transparent 50%),
+      var(--bg);
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  /* Falling snow background */
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .flake {
+    position: absolute;
+    top: -12px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 0 6px rgba(173, 198, 229, 0.8);
+    animation: fall linear infinite;
+    user-select: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(180deg); }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 8px 0 18px;
+  }
+  .brand-kicker {
+    font-family: "Bodoni Moda", "Hahmlet", serif;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.03em;
+  }
+  .sub {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (min-width: 760px) {
+    .layout {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+    }
+  }
+
+  .panel {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .preview-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #previewCanvas {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+    background: #ffffff;
+    display: block;
+  }
+
+  .slot-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+  }
+  .slot-btn {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 1.5px dashed var(--silver);
+    background: var(--surface-solid);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .slot-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .slot-btn .badge {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: rgba(15, 23, 42, 0.68);
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 99px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin: 14px 0 8px;
+  }
+  .section-title:first-child { margin-top: 2px; }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    border: 1px solid var(--line);
+    background: var(--surface-solid);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+  .pill:active { transform: scale(0.97); }
+  .pill.active {
+    border-color: var(--accent);
+    background: rgba(59, 89, 152, 0.1);
+    color: var(--accent);
+  }
+
+  .text-input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface-solid);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-secondary {
+    background: var(--surface-solid);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-primary {
+    background: #1e293b;
+    color: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn-primary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+  }
+  .hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .prompt-link {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(59, 89, 152, 0.08);
+  }
+  .btn-span { grid-column: span 2; }
+  .open-link {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    border: 0;
+    background: none;
+    text-align: center;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .credit {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+  input[type="file"] { display: none; }
+</style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand-kicker">Kwonsebi Concept Store</div>
+      <h1>White Christmas 4-Cut</h1>
+      <p class="sub">패키지 QR로 여는 화이트 크리스마스 포토부스 시안</p>
+    </header>
+
+    <div class="layout">
+      <!-- Preview -->
+      <section class="panel preview-box">
+        <canvas id="previewCanvas" width="900" height="1980"></canvas>
+        <div class="slot-strip" id="slotStrip"></div>
+      </section>
+
+      <!-- Controls -->
+      <section class="panel">
+        <div class="section-title">1. 사진 넣기 (카메라 촬영 / 앨범)</div>
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="btn btn-secondary" id="cameraBtn">📸 카메라로 찍기</button>
+          <button type="button" class="btn btn-secondary" id="multiPickBtn">🖼️ 앨범에서 4장</button>
+          <button type="button" class="btn btn-secondary btn-span" id="sampleBtn">✨ 예시 컷 채우기</button>
+        </div>
+
+        <div class="section-title">2. 프레임 디자인</div>
+        <div class="pill-row" id="themePills">
+          <button type="button" class="pill active" data-theme="snow">☁️ 앙고라 스노우 퍼</button>
+          <button type="button" class="pill" data-theme="ribbon">🎅 산타 화이트 퍼</button>
+          <button type="button" class="pill" data-theme="champagne">🧶 크림 퍼 & 실버</button>
+        </div>
+
+        <div class="section-title">3. 레이아웃</div>
+        <div class="pill-row" id="layoutPills">
+          <button type="button" class="pill active" data-layout="strip">세로 1×4 스트립</button>
+          <button type="button" class="pill" data-layout="grid">2×2 포토카드</button>
+        </div>
+
+        <div class="section-title">4. 화이트 크리스마스 필터</div>
+        <div class="pill-row" id="filterPills">
+          <button type="button" class="pill active" data-filter="snowbloom">스노우 블룸</button>
+          <button type="button" class="pill" data-filter="winterfilm">윈터 필름</button>
+          <button type="button" class="pill" data-filter="sparkle">글로우</button>
+          <button type="button" class="pill" data-filter="none">원본</button>
+        </div>
+
+        <div class="section-title">5. 하단 레터링</div>
+        <input type="text" class="text-input" id="captionInput" maxlength="40" value="KWONSEBI · WHITE CHRISTMAS 2026">
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+          <button type="button" class="btn btn-primary" id="downloadBtn">💾 4컷 저장하기</button>
+        </div>
+        <button type="button" class="open-link" id="openBtn">이미지 새 창에서 열기 · 길게 눌러 저장</button>
+
+        <p class="hint">
+          • 위 4개 썸네일 칸을 누르면 한 컷씩 따로 찍거나 바꿀 수 있어요.<br>
+          • 아이폰에서 저장을 누르면 공유 창이 열려요. ‘이미지 저장’을 고르면 사진 앱에 들어가요.<br>
+          • 사진은 서버로 보내지 않고 이 기기 안에서만 합성돼요.
+        </p>
+
+        <p class="credit">Kwonsebi Concept Store · White Christmas at TAG ONE</p>
+      </section>
+    </div>
+  </div>
+
+  <input type="file" id="multiInput" accept="image/*" multiple>
+  <input type="file" id="singleInput" accept="image/*">
+  <input type="file" id="cameraInput" accept="image/*" capture="user">
+
+<script>
+(() => {
+  // Snowflakes
+  const snowLayer = document.getElementById("snowLayer");
+  const glyphs = ["❄", "❅", "✦", "•"];
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement("span");
+    s.className = "flake";
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (10 + Math.random() * 10) + "px";
+    s.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+    s.style.animationDuration = (7 + Math.random() * 9) + "s";
+    s.style.animationDelay = (-Math.random() * 10) + "s";
+    snowLayer.appendChild(s);
+  }
+
+  const canvas = document.getElementById("previewCanvas");
+  const ctx = canvas.getContext("2d");
+  const slotStrip = document.getElementById("slotStrip");
+  const multiInput = document.getElementById("multiInput");
+  const singleInput = document.getElementById("singleInput");
+  const captionInput = document.getElementById("captionInput");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  // 저장소가 막힌 브라우저(일부 인앱 브라우저·사생활 보호 모드)에서도 죽지 않게
+  const store = {
+    get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  const state = {
+    theme: store.get("kb_theme", "snow"),
+    layout: store.get("kb_layout", "strip"),
+    filter: store.get("kb_filter", "snowbloom"),
+    caption: store.get("kb_caption", "KWONSEBI · WHITE CHRISTMAS 2026"),
+    photos: [null, null, null, null],
+    activeSlot: 0
+  };
+  captionInput.value = state.caption;
+
+  const THEMES = {
+    snow: {
+      bgTop: "#fdfeff",
+      bgBot: "#e9f1fb",
+      border: "#d5e2f2",
+      furBase: "#ffffff",
+      furShadow: "rgba(182, 204, 232, 0.55)",
+      furHair: "rgba(255, 255, 255, 0.92)",
+      accent: "#7292bd",
+      ink: "#1f2a3d",
+      sub: "#6a7f9c",
+      motif: "☁️"
+    },
+    ribbon: {
+      bgTop: "#fffefe",
+      bgBot: "#fbf2f3",
+      border: "#ebd2d5",
+      furBase: "#ffffff",
+      furShadow: "rgba(216, 174, 180, 0.45)",
+      furHair: "rgba(255, 252, 252, 0.95)",
+      accent: "#b93838",
+      ink: "#2b1d1f",
+      sub: "#945a5e",
+      motif: "🎀"
+    },
+    champagne: {
+      bgTop: "#fffefb",
+      bgBot: "#f6f0e4",
+      border: "#e3d6bc",
+      furBase: "#fffdf9",
+      furShadow: "rgba(205, 187, 152, 0.48)",
+      furHair: "rgba(255, 253, 248, 0.94)",
+      accent: "#b5924c",
+      ink: "#2f271a",
+      sub: "#8a795d",
+      motif: "🧶"
+    }
+  };
+
+  function syncPills() {
+    document.querySelectorAll("#themePills .pill").forEach(b => b.classList.toggle("active", b.dataset.theme === state.theme));
+    document.querySelectorAll("#layoutPills .pill").forEach(b => b.classList.toggle("active", b.dataset.layout === state.layout));
+    document.querySelectorAll("#filterPills .pill").forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
+  }
+
+  function renderSlots() {
+    slotStrip.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "slot-btn";
+      if (state.photos[i]) {
+        const img = document.createElement("img");
+        img.src = state.photos[i].src;
+        btn.appendChild(img);
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "#" + (i + 1);
+        btn.appendChild(badge);
+      } else {
+        btn.innerHTML = `<span>❄</span><span>${i + 1}컷</span>`;
+      }
+      btn.addEventListener("click", () => {
+        state.activeSlot = i;
+        singleInput.value = "";
+        singleInput.click();
+      });
+      slotStrip.appendChild(btn);
+    }
+  }
+
+  function filterString() {
+    switch (state.filter) {
+      case "snowbloom": return "brightness(1.08) contrast(0.95) saturate(0.88)";
+      case "winterfilm": return "brightness(1.02) contrast(1.04) saturate(0.76) hue-rotate(-4deg)";
+      case "sparkle": return "brightness(1.1) contrast(1.05) saturate(1.06)";
+      default: return "none";
+    }
+  }
+
+  // iOS 사파리 구버전처럼 canvas filter가 없는 브라우저 감지
+  const CANVAS_FILTER_OK = (() => {
+    try {
+      const probe = document.createElement("canvas").getContext("2d");
+      return typeof probe.filter === "string";
+    } catch (e) { return false; }
+  })();
+
+  function filterSettings() {
+    switch (state.filter) {
+      case "snowbloom": return { b: 1.08, c: 0.95, s: 0.88 };
+      case "winterfilm": return { b: 1.02, c: 1.04, s: 0.76 };
+      case "sparkle": return { b: 1.1, c: 1.05, s: 1.06 };
+      default: return null;
+    }
+  }
+
+  function drawFilteredFallback(img, sx, sy, sw, sh, x, y, w, h) {
+    const off = document.createElement("canvas");
+    off.width = Math.max(1, Math.round(w));
+    off.height = Math.max(1, Math.round(h));
+    const octx = off.getContext("2d");
+    octx.drawImage(img, sx, sy, sw, sh, 0, 0, off.width, off.height);
+    const cfg = filterSettings();
+    if (cfg) {
+      try {
+        const data = octx.getImageData(0, 0, off.width, off.height);
+        const px = data.data;
+        const clamp = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);
+        for (let i = 0; i < px.length; i += 4) {
+          let r = px[i] * cfg.b, g = px[i + 1] * cfg.b, b = px[i + 2] * cfg.b;
+          r = (r - 128) * cfg.c + 128;
+          g = (g - 128) * cfg.c + 128;
+          b = (b - 128) * cfg.c + 128;
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          px[i] = clamp(gray + (r - gray) * cfg.s);
+          px[i + 1] = clamp(gray + (g - gray) * cfg.s);
+          px[i + 2] = clamp(gray + (b - gray) * cfg.s);
+        }
+        octx.putImageData(data, 0, 0);
+      } catch (e) {
+        // 픽셀 접근이 막힌 경우 필터 없이 그대로 사용
+      }
+    }
+    ctx.drawImage(off, x, y);
+  }
+
+  function drawCoverImage(img, x, y, w, h) {
+    const ir = img.width / img.height;
+    const tr = w / h;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (ir > tr) {
+      sw = img.height * tr;
+      sx = (img.width - sw) / 2;
+    } else {
+      sh = img.width / tr;
+      sy = (img.height - sh) / 2;
+    }
+    if (CANVAS_FILTER_OK) {
+      ctx.save();
+      ctx.filter = filterString();
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      ctx.restore();
+    } else {
+      drawFilteredFallback(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    if (state.filter === "snowbloom") {
+      ctx.save();
+      ctx.fillStyle = "rgba(232, 243, 255, 0.14)";
+      ctx.fillRect(x, y, w, h);
+      ctx.restore();
+    }
+  }
+
+  function drawSparkle(cx, cy, r, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      ctx.lineTo(cx + Math.cos(a + Math.PI / 4) * (r * 0.28), cy + Math.sin(a + Math.PI / 4) * (r * 0.28));
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFluffyFurBand(x1, y1, x2, y2, radius, t, seedOffset = 0) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    const steps = Math.max(8, Math.floor(dist / (radius * 0.52)));
+
+    // Soft under-shadow for plush depth
+    ctx.save();
+    ctx.shadowColor = t.furShadow;
+    ctx.shadowBlur = radius * 0.95;
+    ctx.fillStyle = t.furBase;
+    for (let i = 0; i <= steps; i++) {
+      const p = i / steps;
+      const jx = Math.sin(i * 12.7 + seedOffset) * (radius * 0.16);
+      const jy = Math.cos(i * 19.3 + seedOffset) * (radius * 0.16);
+      const r = radius * (0.82 + 0.28 * Math.abs(Math.sin(i * 7.1 + seedOffset)));
+      ctx.beginPath();
+      ctx.arc(x1 + dx * p + jx, y1 + dy * p + jy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Fine fuzzy hair strands around the puffs
+    ctx.save();
+    ctx.strokeStyle = t.furHair;
+    ctx.lineCap = "round";
+    for (let i = 0; i <= steps; i++) {
+      const p = i / steps;
+      const cx = x1 + dx * p;
+      const cy = y1 + dy * p;
+      for (let h = 0; h < 6; h++) {
+        const ang = ((i * 3.7 + h * 1.05 + seedOffset) % (Math.PI * 2));
+        const len = radius * (0.95 + 0.45 * ((i + h) % 3) / 2);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * (radius * 0.4), cy + Math.sin(ang) * (radius * 0.4));
+        ctx.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPomPom(cx, cy, r, t, seed = 1) {
+    drawFluffyFurBand(cx - 1, cy, cx + 1, cy, r, t, seed);
+    ctx.save();
+    ctx.fillStyle = t.furBase;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.85, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderCanvas() {
+    const t = THEMES[state.theme];
+    const isStrip = state.layout === "strip";
+    const W = isStrip ? 900 : 1200;
+    const H = isStrip ? 2160 : 1620;
+    canvas.width = W;
+    canvas.height = H;
+
+    // Background gradient
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, t.bgTop);
+    g.addColorStop(1, t.bgBot);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle knitted / cozy diagonal wool weave texture
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.lineWidth = 1.2;
+    for (let i = -H; i < W + H; i += 24) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + H * 0.35, H);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Plush fur outer border (all 4 sides)
+    drawFluffyFurBand(24, 24, W - 24, 24, 20, t, 1);
+    drawFluffyFurBand(24, H - 24, W - 24, H - 24, 22, t, 2);
+    drawFluffyFurBand(24, 24, 24, H - 24, 16, t, 3);
+    drawFluffyFurBand(W - 24, 24, W - 24, H - 24, 16, t, 4);
+
+    // Top header
+    ctx.fillStyle = t.sub;
+    ctx.font = "600 22px 'Bodoni Moda', Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("WHITE CHRISTMAS FUR EDITION", W / 2, 92);
+
+    // Cute corner pom-poms + sparkles
+    drawPomPom(78, 82, 18, t, 11);
+    drawPomPom(W - 78, 82, 18, t, 12);
+    drawSparkle(114, 82, 10, t.accent);
+    drawSparkle(W - 114, 82, 10, t.accent);
+
+    if (isStrip) {
+      const padX = 72;
+      const boxW = W - padX * 2;
+      const boxH = 406;
+      const gap = 30;
+      const startY = 122;
+
+      for (let i = 0; i < 4; i++) {
+        const y = startY + i * (boxH + gap);
+        drawPhotoSlot(i, padX, y, boxW, boxH, t);
+      }
+    } else {
+      const padX = 74;
+      const gap = 32;
+      const boxW = (W - padX * 2 - gap) / 2;
+      const boxH = 576;
+      const startY = 132;
+
+      for (let i = 0; i < 4; i++) {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = padX + col * (boxW + gap);
+        const y = startY + row * (boxH + gap);
+        drawPhotoSlot(i, x, y, boxW, boxH, t);
+      }
+    }
+
+    // Bottom plush pom-poms + lettering
+    const footY = H - 104;
+    drawPomPom(94, footY - 8, 16, t, 21);
+    drawPomPom(W - 94, footY - 8, 16, t, 22);
+
+    ctx.fillStyle = t.ink;
+    ctx.font = "600 32px 'Bodoni Moda', 'Hahmlet', serif";
+    ctx.textAlign = "center";
+    ctx.fillText(state.caption || "KWONSEBI · WHITE CHRISTMAS 2026", W / 2, footY);
+
+    ctx.fillStyle = t.sub;
+    ctx.font = "500 20px 'Pretendard', sans-serif";
+    ctx.fillText("권세비의 컨셉상점  " + t.motif + "  Cozy White Christmas", W / 2, footY + 40);
+  }
+
+  function drawPhotoSlot(idx, x, y, w, h, t) {
+    ctx.save();
+    ctx.fillStyle = "#f2f5fa";
+    ctx.fillRect(x, y, w, h);
+
+    if (state.photos[idx]) {
+      drawCoverImage(state.photos[idx], x, y, w, h);
+    } else {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "500 30px 'Pretendard', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("❄  PHOTO " + (idx + 1), x + w / 2, y + h / 2 + 10);
+    }
+
+    // Soft fur trim on top & bottom edge of each photo slot
+    drawFluffyFurBand(x + 8, y, x + w - 8, y, 8, t, 30 + idx);
+    drawFluffyFurBand(x + 8, y + h, x + w - 8, y + h, 8, t, 40 + idx);
+
+    ctx.strokeStyle = t.border;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(x, y, w, h);
+
+    // Mini sparkle accent on corner
+    drawSparkle(x + w - 24, y + 24, 9, "rgba(255,255,255,0.92)");
+    ctx.restore();
+  }
+
+  function loadFiles(files, startIdx) {
+    const arr = Array.from(files).slice(0, 4);
+    if (!arr.length) return;
+    let done = 0;
+    arr.forEach((file, offset) => {
+      const idx = (startIdx + offset) % 4;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.photos[idx] = img;
+          done++;
+          if (done === arr.length) {
+            renderSlots();
+            renderCanvas();
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function makeSamplePhoto(index) {
+    const c = document.createElement("canvas");
+    c.width = 720;
+    c.height = 540;
+    const g = c.getContext("2d");
+    const palettes = [
+      ["#eef5ff", "#d9e8ff", "☕ 따뜻한 아메리카노 & 큐빅"],
+      ["#fdf4f4", "#f8e1e4", "🎀 타탄 체크 + 리본 데코"],
+      ["#f7f6f0", "#ebe4d2", "🍰 화이트 케이크 테이블 컷"],
+      ["#edf7f8", "#d7ecf0", "❄️ 눈 내리는 창가 샷"]
+    ];
+    const [c1, c2, label] = palettes[index];
+    const grad = g.createLinearGradient(0, 0, 720, 540);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c2);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 720, 540);
+
+    // Decorative circles
+    g.fillStyle = "rgba(255,255,255,0.55)";
+    g.beginPath();
+    g.arc(160 + index * 90, 170, 90, 0, Math.PI * 2);
+    g.fill();
+
+    g.fillStyle = "#334155";
+    g.font = "600 32px 'Pretendard', sans-serif";
+    g.textAlign = "center";
+    g.fillText(label, 360, 280);
+    g.fillStyle = "#64748b";
+    g.font = "500 22px 'Pretendard', sans-serif";
+    g.fillText("예시 이미지 · 실제 사진으로 교체해 보세요", 360, 326);
+
+    const img = new Image();
+    img.onload = () => {
+      state.photos[index] = img;
+      renderSlots();
+      renderCanvas();
+    };
+    img.src = c.toDataURL("image/png");
+  }
+
+  const cameraBtn = document.getElementById("cameraBtn");
+  const cameraInput = document.getElementById("cameraInput");
+  const openBtn = document.getElementById("openBtn");
+
+  function nextEmptySlot() {
+    for (let i = 0; i < 4; i++) if (!state.photos[i]) return i;
+    return 0;
+  }
+
+  document.getElementById("multiPickBtn").addEventListener("click", () => {
+    multiInput.value = "";
+    multiInput.click();
+  });
+  cameraBtn.addEventListener("click", () => {
+    state.activeSlot = nextEmptySlot();
+    cameraInput.value = "";
+    cameraInput.click();
+  });
+  cameraInput.addEventListener("change", (e) => loadFiles(e.target.files, state.activeSlot));
+  document.getElementById("sampleBtn").addEventListener("click", () => {
+    for (let i = 0; i < 4; i++) makeSamplePhoto(i);
+  });
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    state.photos = [null, null, null, null];
+    renderSlots();
+    renderCanvas();
+  });
+
+  multiInput.addEventListener("change", (e) => loadFiles(e.target.files, 0));
+  singleInput.addEventListener("change", (e) => loadFiles(e.target.files, state.activeSlot));
+
+  document.getElementById("themePills").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-theme]");
+    if (!btn) return;
+    state.theme = btn.dataset.theme;
+    store.set("kb_theme", state.theme);
+    syncPills();
+    renderCanvas();
+  });
+
+  document.getElementById("layoutPills").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-layout]");
+    if (!btn) return;
+    state.layout = btn.dataset.layout;
+    store.set("kb_layout", state.layout);
+    syncPills();
+    renderCanvas();
+  });
+
+  document.getElementById("filterPills").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    state.filter = btn.dataset.filter;
+    store.set("kb_filter", state.filter);
+    syncPills();
+    renderCanvas();
+  });
+
+  captionInput.addEventListener("input", () => {
+    state.caption = captionInput.value;
+    store.set("kb_caption", state.caption);
+    renderCanvas();
+  });
+
+  // data URL → Blob (동기)
+  function dataUrlToBlob(dataUrl) {
+    const parts = dataUrl.split(",");
+    const mimeMatch = parts[0].match(/data:([^;]+)/);
+    const mime = mimeMatch ? mimeMatch[1] : "image/png";
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  const FILE_NAME = "kwonsebi-white-christmas-4cut.png";
+
+  // 저장: 아이폰·안드로이드는 공유 창(사진 앱 저장), 그 외에는 파일 다운로드
+  downloadBtn.addEventListener("click", (e) => {
+    let blob = null;
+    try { blob = dataUrlToBlob(canvas.toDataURL("image/png")); } catch (err) { blob = null; }
+    if (!blob) {
+      try { window.open(canvas.toDataURL("image/png"), "_blank"); } catch (err2) {}
+      return;
+    }
+    e.preventDefault();
+    const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    try {
+      const file = new File([blob], FILE_NAME, { type: "image/png" });
+      if (isTouch && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "화이트 크리스마스 4컷" }).catch(() => {});
+        return;
+      }
+    } catch (err) {}
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = FILE_NAME;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  });
+
+  // 저장이 막힌 인앱 브라우저용: 새 창에 이미지를 열어 길게 눌러 저장
+  openBtn.addEventListener("click", () => {
+    let url = null;
+    try { url = URL.createObjectURL(dataUrlToBlob(canvas.toDataURL("image/png"))); } catch (err) { url = null; }
+    if (!url) {
+      window.open(canvas.toDataURL("image/png"), "_blank");
+      return;
+    }
+    const w = window.open(url, "_blank");
+    if (!w) window.open(canvas.toDataURL("image/png"), "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+
+  syncPills();
+  renderSlots();
+  renderCanvas();
+})();
+</script>
+</body>
+</html>
