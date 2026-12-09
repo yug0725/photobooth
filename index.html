@@ -818,30 +818,41 @@
     c.height = T;
     const g = c.getContext("2d");
     const rand = rng(97);
+    g.lineCap = "round";
 
-    // 가로 실 — 한 올마다 밝은 면과 그늘진 면을 나눠 직조의 오돌토돌함을 낸다
+    // 가로 실 — 한 올씩 조금씩 흔들리며 지나가고, 아래에 실 그늘이 깔린다
     for (let y = 0; y < T; y += P) {
-      const a = 0.030 + rand() * 0.042;
-      g.fillStyle = "rgba(126, 100, 64," + a.toFixed(3) + ")";
-      g.fillRect(0, y, T, P * 0.5);
-      g.fillStyle = "rgba(255, 250, 238," + (a * 0.95).toFixed(3) + ")";
-      g.fillRect(0, y + P * 0.5, T, P * 0.5);
+      const a = 0.026 + rand() * 0.030;
+      for (let x = 0; x < T; x += 21) {
+        const yy = y + (rand() - 0.5) * 1.2;
+        g.strokeStyle = "rgba(255, 251, 240," + a.toFixed(3) + ")";
+        g.lineWidth = 3.8;
+        g.beginPath(); g.moveTo(x, yy); g.lineTo(x + 21, yy); g.stroke();
+        g.strokeStyle = "rgba(126, 100, 64," + (a * 0.7).toFixed(3) + ")";
+        g.lineWidth = 1.0;
+        g.beginPath(); g.moveTo(x, yy + 2.8); g.lineTo(x + 21, yy + 2.8); g.stroke();
+      }
     }
-    // 세로 실 — 가로 실 사이로 교차하며 결을 만든다
+    // 세로 실 — 가로 실 위를 엮여 지나가며 직조의 격자를 만든다
     for (let x = 0; x < T; x += P) {
-      const a = 0.034 + rand() * 0.046;
-      g.fillStyle = "rgba(116, 92, 58," + a.toFixed(3) + ")";
-      g.fillRect(x, 0, P * 0.44, T);
-      g.fillStyle = "rgba(255, 252, 242," + (a * 0.9).toFixed(3) + ")";
-      g.fillRect(x + P * 0.44, 0, P * 0.30, T);
+      const a = 0.024 + rand() * 0.028;
+      for (let y = 0; y < T; y += 21) {
+        const xx = x + (rand() - 0.5) * 1.2;
+        g.strokeStyle = "rgba(255, 252, 242," + a.toFixed(3) + ")";
+        g.lineWidth = 3.4;
+        g.beginPath(); g.moveTo(xx, y); g.lineTo(xx, y + 21); g.stroke();
+        g.strokeStyle = "rgba(116, 92, 58," + (a * 0.75).toFixed(3) + ")";
+        g.lineWidth = 0.9;
+        g.beginPath(); g.moveTo(xx + 2.6, y); g.lineTo(xx + 2.6, y + 21); g.stroke();
+      }
     }
     // 슬럽 — 실 굵기가 고르지 않은 린넨 특유의 결
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 34; i++) {
       const x = Math.floor(rand() * (T / P)) * P;
       const y = Math.floor(rand() * (T / P)) * P;
       g.fillStyle = rand() > 0.5
-        ? "rgba(255, 252, 244," + (0.05 + rand() * 0.06).toFixed(3) + ")"
-        : "rgba(120, 96, 62," + (0.035 + rand() * 0.05).toFixed(3) + ")";
+        ? "rgba(255, 252, 244," + (0.04 + rand() * 0.05).toFixed(3) + ")"
+        : "rgba(120, 96, 62," + (0.03 + rand() * 0.04).toFixed(3) + ")";
       g.fillRect(x, y, P * (0.4 + rand()), P * (0.4 + rand()));
     }
     linenTile = c;
@@ -861,7 +872,7 @@
     // 오트밀은 종이 전체가 린넨 직조
     if (f.weave) {
       g.save();
-      g.globalAlpha = 0.92;
+      g.globalAlpha = 0.8;
       g.fillStyle = g.createPattern(getLinenTile(), "repeat");
       g.fillRect(0, 0, POLA_W, POLA_H);
       g.restore();
@@ -1124,26 +1135,33 @@
 
   // 오트밀 커프스 — 사진 창 위쪽 크림·버건디 가로 스트라이프 띠
   function drawCuffBand(g) {
-    const y0 = 12, h = 36;
+    const y0 = 8, h = 40;
     g.save();
     const bg = g.createLinearGradient(0, y0, 0, y0 + h);
-    bg.addColorStop(0, "rgba(249, 242, 229, 0.94)");
-    bg.addColorStop(1, "rgba(238, 226, 205, 0.94)");
+    bg.addColorStop(0, "rgba(247, 237, 220, 0.98)");
+    bg.addColorStop(1, "rgba(233, 218, 193, 0.98)");
     g.fillStyle = bg;
     g.fillRect(0, y0, POLA_W, h);
 
     // 버건디 가로 스트라이프
-    g.fillStyle = "rgba(109, 34, 51, 0.5)";
-    for (let yy = y0 + 5; yy < y0 + h - 3; yy += 7) {
-      g.fillRect(0, yy, POLA_W, 2);
+    g.fillStyle = "rgba(104, 30, 47, 0.42)";
+    for (let yy = y0 + 4.5; yy < y0 + h - 4; yy += 6.4) {
+      g.fillRect(0, yy, POLA_W, 2.6);
     }
     // 띠 위아래 헤어라인
-    g.fillStyle = "rgba(109, 34, 51, 0.66)";
+    g.fillStyle = "rgba(104, 30, 47, 0.62)";
     g.fillRect(0, y0, POLA_W, 1.3);
     g.fillRect(0, y0 + h - 1.3, POLA_W, 1.3);
 
+    // 띠 아래로 드리우는 보드라운 그림자 — 천이 종이 위에 놓인 느낌
+    const sh = g.createLinearGradient(0, y0 + h, 0, y0 + h + 7);
+    sh.addColorStop(0, "rgba(96, 72, 44, 0.16)");
+    sh.addColorStop(1, "rgba(96, 72, 44, 0)");
+    g.fillStyle = sh;
+    g.fillRect(0, y0 + h, POLA_W, 7);
+
     // 같은 린넨 결을 띠에도 얹어 종이와 이어지게
-    g.globalAlpha = 0.55;
+    g.globalAlpha = 0.45;
     g.fillStyle = g.createPattern(getLinenTile(), "repeat");
     g.fillRect(0, y0, POLA_W, h);
     g.restore();
