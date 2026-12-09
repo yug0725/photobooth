@@ -19,5 +19,5 @@
 
 ## 참고
 
-- QR 이미지: `yug0725.github.io/tagone-photobooth/` (오류 복원 등급 H)
+- QR 이미지: `yug0725.github.io/photobooth/` (오류 복원 등급 H)
 - 인쇄용 시안은 권세비의 컨셉상점 작업 폴더에 있습니다.
