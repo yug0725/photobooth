@@ -1086,6 +1086,11 @@
       g.beginPath();
       loop(g, sx);
       g.fill();
+      g.shadowBlur = 0;
+      // 기모 경계 — 고리 가장자리로 번지는 부드러운 그늘
+      g.strokeStyle = "rgba(56, 8, 17, 0.30)";
+      g.lineWidth = 1.1;
+      g.stroke();
       g.restore();
     });
 
@@ -1095,10 +1100,10 @@
     loop(g, 1);
     loop(g, -1);
     g.clip();
-    for (let i = 0; i < 320; i++) {
+    for (let i = 0; i < 430; i++) {
       const px = (rand() * 2.1 - 1.05) * L;
       const py = (rand() * 1.45 - 0.95) * Hh;
-      const a = 0.05 + rand() * 0.1;
+      const a = 0.06 + rand() * 0.11;
       g.strokeStyle = rand() > 0.5
         ? "rgba(206, 140, 150," + a.toFixed(3) + ")"
         : "rgba(48, 8, 16," + (a * 1.1).toFixed(3) + ")";
